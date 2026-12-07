@@ -13,16 +13,16 @@ const ColdHubHero: React.FC = () => {
             <MinimalistHero
                 logoText={siteConfig.brand.name}
                 navLinks={navLinks}
-                mainText="Disfruta de la mejor experiencia en café frío. Preparado con los mejores granos de origen y nuestra receta tradicional."
+                mainText="Tu parada obligada si visitas Roldanillo Pueblo Mágico. Disfruta frappés artesanales, café de origen y bebidas frías frente al Parque Central, con pedidos a domicilio o para recoger."
                 readMoreLink="/menu"
                 bgImageSrc="/images/fondo-hero.webp"
                 imageSrc="/images/frappehero.webp"
-                imageAlt="Frappé Oreo Tradicional Coffee"
+                imageAlt="Frappé Oreo de Tradicional Coffee en Roldanillo Pueblo Mágico"
                 overlayText={{
                     part1: 'deliciosamente',
                     part2: 'frío.',
                 }}
-                locationText="Roldanillo, Valle del Cauca"
+                locationText="Parque Central · Roldanillo, Pueblo Mágico"
             />
         </section>
     );

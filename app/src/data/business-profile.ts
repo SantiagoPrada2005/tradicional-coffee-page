@@ -39,8 +39,10 @@ export const businessProfile = {
     countryName: 'Colombia',
   },
 
-  // TODO(GBP): reemplazar por las coordenadas exactas del pin de la ficha.
-  geo: { latitude: 4.411, longitude: -76.1542 },
+  // Coordenadas exactas del pin en Google Maps (Tradicional Coffee, Roldanillo).
+  geo: { latitude: 4.4110203, longitude: -76.1541809 },
+
+  email: 'santiagopradamoreno@gmail.com',
 
   phone: {
     display: '+57 314 777 4388',
@@ -54,9 +56,7 @@ export const businessProfile = {
     display: 'Todos los días, 8:00 a. m. – 10:00 p. m.',
   },
 
-  // TODO(GBP): reemplazar por el enlace "Compartir" de la ficha (maps.app.goo.gl/...).
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Tradicional+Coffee+Parque+Central+Roldanillo',
+  mapsUrl: 'https://maps.app.goo.gl/gA24a36WunREzKYu7',
   mapsEmbedUrl:
     'https://maps.google.com/maps?q=Tradicional%20Coffee%20Roldanillo&t=&z=16&ie=UTF8&iwloc=&output=embed',
 
@@ -85,20 +85,20 @@ export const fullAddress = (): string => {
 export const localFaqs = [
   {
     question: '¿Cuál es el horario de Tradicional Coffee en Roldanillo?',
-    answer: `Abrimos ${businessProfile.hours.display.toLowerCase()}.`,
+    answer: `Abrimos ${businessProfile.hours.display.toLowerCase()} en el Parque Central de Roldanillo, Valle del Cauca.`,
   },
   {
     question: '¿Hacen domicilios de café y frappés en Roldanillo?',
     answer:
-      'Sí. Puedes armar tu pedido en línea desde la sección "Pedir" y lo confirmamos por WhatsApp para enviarlo a tu dirección en Roldanillo.',
+      'Sí. Puedes armar tu pedido en línea desde la sección "Pedir" —para domicilio en Roldanillo o recogida rápida en el local— y lo confirmamos de inmediato por WhatsApp.',
   },
   {
-    question: '¿Dónde queda la cafetería?',
-    answer: `Estamos en ${businessProfile.address.street}, ${businessProfile.address.reference}, en el centro de Roldanillo, Valle del Cauca.`,
+    question: '¿Dónde queda la cafetería en Roldanillo Pueblo Mágico?',
+    answer: `Estamos en ${businessProfile.address.street}, ${businessProfile.address.reference}, en pleno centro de Roldanillo, Valle del Cauca: una parada ideal si visitas el Pueblo Mágico, el Museo Rayo o vienes de volar en parapente.`,
   },
   {
-    question: '¿Qué puedo pedir?',
+    question: '¿Qué bebidas y postres recomiendan probar en Tradicional Coffee?',
     answer:
-      'Frappés (Oreo, Nutella, Milo, moca, té chai y más), café caliente y frío, lattes, capuccinos, granizados y postres. Mira el menú digital completo con precios.',
+      'Nuestros favoritos en Roldanillo son los frappés (Oreo, Nutella, Milo, mocca, té chai y frappuccino), café caliente de origen, lattes fríos, capuccinos, limonada cerezada o de coco y postres artesanales. Mira el menú digital completo con precios.',
   },
 ] as const;

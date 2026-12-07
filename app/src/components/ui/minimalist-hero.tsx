@@ -168,10 +168,13 @@ export const MinimalistHero = ({
       <div className="relative z-20 grid w-full max-w-7xl grow grid-cols-1 md:grid-cols-3 items-center gap-8 md:gap-0">
         {/* Left Text Content */}
         <div className="left-content text-center md:text-left order-2 md:order-1">
-          <div className="mb-4 flex items-center gap-3 justify-center md:justify-start">
+          <div className="mb-3 flex items-center gap-3 justify-center md:justify-start">
             <div className="w-8 h-px bg-coffee-gold"></div>
-            <span className="font-modern text-xs font-bold uppercase tracking-[0.3em] text-coffee-gold">Hecho en Roldanillo</span>
+            <span className="font-modern text-xs font-bold uppercase tracking-[0.25em] text-coffee-gold">Roldanillo · Pueblo Mágico</span>
           </div>
+          <h1 className="font-display italic text-2xl md:text-3xl text-white leading-snug mb-3">
+            Cafetería y frappés en Roldanillo
+          </h1>
           <p className="max-w-xs mx-auto md:mx-0 text-sm leading-relaxed text-white/80 font-body">{mainText}</p>
           <Link to={readMoreLink} className="mt-6 inline-block font-modern text-[10px] font-bold text-white uppercase tracking-[0.2em] underline decoration-coffee-gold underline-offset-4 hover:text-coffee-gold transition-colors">
             Descubrir Más
@@ -190,6 +193,8 @@ export const MinimalistHero = ({
             ref={imageRef}
             src={imageSrc}
             alt={imageAlt}
+            width={1200}
+            height={1607}
             fetchPriority="high"
             decoding="async"
             onMouseEnter={handleMouseEnter}
@@ -208,11 +213,11 @@ export const MinimalistHero = ({
 
         {/* Right Text */}
         <div className="right-content flex items-end justify-center md:justify-end order-3">
-          <h1 className="font-display italic text-4xl md:text-[5rem] font-extrabold text-white leading-[0.9] text-center md:text-right">
+          <p className="font-display italic text-4xl md:text-[5rem] font-extrabold text-white leading-[0.9] text-center md:text-right">
             {overlayText.part1}
             <br />
             <span className="text-coffee-gold">{overlayText.part2}</span>
-          </h1>
+          </p>
         </div>
       </div>
 

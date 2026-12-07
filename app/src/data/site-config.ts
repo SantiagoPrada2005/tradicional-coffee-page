@@ -6,15 +6,15 @@ export const siteConfig: SiteConfig = {
         name: businessProfile.name,
         shortName: "Tradicional Coffee",
         logo: "/images/logo.webp",
-        description: "Disfruta de la tradición del café en cada sorbo.\nLa experiencia definitiva en el corazón de Roldanillo, ofreciendo café artesanal de alta calidad, innovadores granizados y bebidas refrescantes. Un espacio para conectar y crear momentos memorables."
+        description: "Cafetería de especialidad y frappés en el Parque Central de Roldanillo, Pueblo Mágico del Valle del Cauca. Un punto de encuentro para disfrutar café artesanal, bebidas frías y postres."
     },
     hero: {
-        title: "Sabor auténtico en el corazón de Roldanillo",
+        title: "Cafetería y frappés en el corazón de Roldanillo Pueblo Mágico",
         cta: "Ver Menú",
-        tags: ["Frappes", "Iced Latte", "Espresso Tonic", "Coffees"]
+        tags: ["Frappés", "Iced Latte", "Café de Origen", "Roldanillo"]
     },
     contact: {
-        email: "hola@tradicionalcoldhub.com",
+        email: businessProfile.email,
         phone: businessProfile.phone.display,
         address: fullAddress()
     },

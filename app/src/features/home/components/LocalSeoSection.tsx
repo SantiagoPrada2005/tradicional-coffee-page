@@ -21,23 +21,25 @@ const LocalSeoSection: React.FC = () => {
             <div className="max-w-5xl mx-auto grid gap-12 md:grid-cols-2 md:gap-16">
                 <ScrollReveal animation="fade-up">
                     <span className="font-modern text-[9px] font-bold uppercase tracking-[0.4em] text-[#B89B72] mb-3 block">
-                        {address.locality}, {address.region}
+                        {address.locality} Pueblo Mágico · {address.region}
                     </span>
                     <h2
                         id="cafeteria-roldanillo-title"
                         className="font-display text-3xl md:text-5xl text-[#D4B88E] italic leading-tight mb-6 text-balance"
                     >
-                        Tu cafetería en el Parque Central de Roldanillo
+                        Qué hacer y dónde tomar café en Roldanillo Pueblo Mágico
                     </h2>
                     <div className="space-y-4 text-white/70 text-sm md:text-base leading-relaxed text-pretty">
                         <p>
-                            En {businessProfile.name} preparamos café de especialidad, frappés y bebidas frías y
-                            calientes en pleno centro de {address.locality}: estamos en {address.reference}.
+                            Si estás planeando qué visitar en <strong className="text-white/90 font-semibold">Roldanillo, Pueblo Mágico</strong> del
+                            Valle del Cauca, en {businessProfile.name} te esperamos en pleno corazón de {address.locality}:
+                            estamos en el {address.reference}.
                         </p>
                         <p>
-                            Ven a disfrutar un frappé de Oreo, Nutella o Milo, un latte frío o un capuccino
-                            con un postre, o pide tus <strong className="text-white/90 font-semibold">domicilios de café en Roldanillo</strong> desde
-                            nuestra web y confirma tu pedido por WhatsApp.
+                            Somos la parada recomendada después de recorrer el Parque Central, visitar el Museo Rayo o volar en
+                            parapente en Roldanillo. Disfruta frappés de Oreo, Nutella o Milo, café de especialidad, lattes fríos,
+                            capuccinos y tortas, o pide tus <strong className="text-white/90 font-semibold">domicilios de café en Roldanillo</strong> (y
+                            recogida en el local) confirmando fácil por WhatsApp.
                         </p>
                     </div>
                     <div className="mt-8 flex flex-wrap gap-3">

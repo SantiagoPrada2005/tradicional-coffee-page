@@ -8,84 +8,84 @@ export function parseProductPrice(priceStr: string): number {
 }
 
 export const orderProducts: Product[] = [
-  // FRAPPES
+  // FRAPPÉS
   {
     id: 29,
-    name: "Frappe de Café",
-    description: "Clásico sabor a café helado.",
+    name: "Frappé de Café",
+    description: "Nuestro clásico frappé de café colombiano helado, cremoso y refrescante.",
     price: "$12.000",
     image: "/images/frappe-cafe.webp",
-    alt: "Frappe Café",
+    alt: "Frappé de Café en Tradicional Coffee Roldanillo",
     category: 'frappe',
     tag: { label: "FRAPPÉ" }
   },
   {
     id: 30,
-    name: "Frappe de Nutella",
-    description: "Para los amantes del chocolate y avellana.",
+    name: "Frappé de Nutella",
+    description: "Granizado cremoso con auténtica crema de cacao y avellanas para los amantes del chocolate.",
     price: "$12.000",
     image: "/images/frappe-nutella.webp",
-    alt: "Frappe Nutella",
+    alt: "Frappé de Nutella en Tradicional Coffee Roldanillo",
     category: 'frappe',
     tag: { label: "FRAPPÉ · FAVORITO" }
   },
   {
     id: 28,
-    name: "Frappe de Milo",
-    description: "Lo mejor del Milo, cremosidad y sabor unico.",
+    name: "Frappé de Milo",
+    description: "Granizado cremoso de Milo batido con hielo y un sabor achocolatado único.",
     price: "$12.000",
     image: "/images/frappe-milo.webp",
-    alt: "Frappe Milo",
+    alt: "Frappé de Milo en Tradicional Coffee Roldanillo",
     category: 'frappe',
     tag: { label: "FRAPPÉ" }
   },
   {
     id: 31,
-    name: "Frappe de Mocca",
-    description: "Mezcla de café y chocolate.",
+    name: "Frappé de Mocca",
+    description: "Equilibrio helado entre café espresso, chocolate y crema batida.",
     price: "$12.000",
     image: "/images/frappe-moca.webp",
-    alt: "Frappe Mocca",
+    alt: "Frappé de Mocca en Tradicional Coffee Roldanillo",
     category: 'frappe',
     tag: { label: "FRAPPÉ" }
   },
   {
     id: 32,
-    name: "Frappe de Coco Limón",
-    description: "Refrescante y tropical.",
+    name: "Frappé de Coco Limón",
+    description: "Combinación tropical y refrescante de crema de coco con un toque cítrico de limón.",
     price: "$12.000",
     image: "/images/frappe-coco-limon.webp",
-    alt: "Frappe Coco Limón",
+    alt: "Frappé de Coco Limón en Tradicional Coffee Roldanillo",
     category: 'frappe',
     tag: { label: "FRAPPÉ" }
   },
   {
     id: 40,
-    name: "Frappe de Oreo",
-    description: "Delicioso frappé con galletas Oreo y crema chantilly.",
+    name: "Frappé de Oreo",
+    description: "Delicioso frappé cremoso con trozos de galleta Oreo y crema chantilly.",
     price: "$12.000",
     image: "/images/frappe-oreo.webp",
-    alt: "Frappe de Oreo",
+    alt: "Frappé de Oreo con crema chantilly en Tradicional Coffee Roldanillo",
     category: 'frappe',
     tag: { label: "FRAPPÉ · POPULAR" }
   },
   {
     id: 33,
-    name: "Frappe Té Chai",
-    description: "Preparacion americana unica con canela y especies aromáticas.",
+    name: "Frappé Té Chai",
+    description: "Preparación americana única con té negro, canela y especias aromáticas.",
     price: "$15.000",
     image: "/images/frappe-te-chai.webp",
-    alt: "Frappe Té Chai",
+    alt: "Frappé Té Chai en Tradicional Coffee Roldanillo",
     category: 'frappe',
     tag: { label: "FRAPPÉ ESPECIAL" }
   },
   {
     id: 41,
     name: "Frappuccino",
-    description: "El sabor del frappé de café, con crema de whisky logrando un sabor unico.",
+    description: "El sabor del frappé de café espresso con crema de whisky logrando una textura única.",
     price: "$15.000",
     image: "/images/frappucchino.webp",
-    alt: "Frappuccino",
+    alt: "Frappuccino especial en Tradicional Coffee Roldanillo",
     category: 'frappe',
     tag: { label: "ESPECIALIDAD" }
   },
@@ -94,30 +94,30 @@ export const orderProducts: Product[] = [
   {
     id: 14,
     name: "Americano frío",
-    description: "Expresso doble, agua y hielo.",
+    description: "Espresso doble servido sobre agua fría y hielo, refrescante y con notas intensas de café.",
     price: "$5.000",
     image: "/images/americano-frio.webp",
-    alt: "Americano frío",
+    alt: "Americano frío en Tradicional Coffee Roldanillo",
     category: 'cold',
     tag: { label: "CAFÉ FRÍO" }
   },
   {
     id: 15,
     name: "Latte frío",
-    description: "Expresso sencillo, leche y hielo.",
+    description: "Espresso sencillo mezclado con leche fría y hielo para refrescar tu tarde en Roldanillo.",
     price: "$8.000",
     image: "/images/latte-frio.webp",
-    alt: "Latte frío",
+    alt: "Latte frío en Tradicional Coffee Roldanillo",
     category: 'latte',
     tag: { label: "LATTE FRÍO" }
   },
   {
     id: 16,
     name: "Hielatto",
-    description: "Leche condensada, espresso y leche espumada.",
+    description: "Nuestra mezcla fría de leche condensada, espresso y leche espumada sobre hielo.",
     price: "$8.000",
     image: "/images/hielatto.webp",
-    alt: "Hielatto",
+    alt: "Hielatto en Tradicional Coffee Roldanillo",
     category: 'cold',
     tag: { label: "ESPECIALIDAD" }
   },
@@ -125,10 +125,10 @@ export const orderProducts: Product[] = [
   {
     id: 25,
     name: "Milo frío",
-    description: "Bebida achocolatada fría.",
+    description: "Bebida achocolatada fría y cremosa preparada con abundante Milo y hielo.",
     price: "$8.000",
     image: "/images/milo-frio.webp",
-    alt: "Milo frío",
+    alt: "Milo frío en Tradicional Coffee Roldanillo",
     category: 'cold',
     tag: { label: "BEBIDA FRÍA" }
   },
@@ -137,10 +137,10 @@ export const orderProducts: Product[] = [
   {
     id: 35,
     name: "Limonada Cerezada",
-    description: "Refrescante sabor a cereza.",
+    description: "Refrescante limonada natural mezclada con dulce sabor a cereza y hielo granizado.",
     price: "$10.000",
     image: "/images/limonada-cereza.webp",
-    alt: "Limonada Cerezada",
+    alt: "Limonada Cerezada en Tradicional Coffee Roldanillo",
     category: 'cold',
     tag: { label: "LIMONADA" }
   }

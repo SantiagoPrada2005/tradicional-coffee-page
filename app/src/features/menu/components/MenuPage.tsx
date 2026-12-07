@@ -42,12 +42,12 @@ const MenuPage: React.FC = () => {
                     </div>
 
                     <div className="menu-hero-text max-w-4xl">
-                        <span className="font-modern text-xs font-bold uppercase tracking-[0.4em] text-[#D4B88E] mb-6 block">Nuestra Carta</span>
-                        <h1 className="font-display text-4xl sm:text-7xl md:text-9xl leading-[0.85] mb-12 italic text-white">
-                            Sabores que <br /> <span className="not-italic text-[#D4B88E] font-modern font-black uppercase tracking-tighter">Cuentan Historias</span>
+                        <span className="font-modern text-xs font-bold uppercase tracking-[0.4em] text-[#D4B88E] mb-6 block">Menú Digital · Roldanillo Pueblo Mágico</span>
+                        <h1 className="font-display text-4xl sm:text-7xl md:text-8xl leading-[0.9] mb-10 italic text-white">
+                            Café y Frappés <br /> <span className="not-italic text-[#D4B88E] font-modern font-black uppercase tracking-tighter">en Roldanillo</span>
                         </h1>
-                        <p className="text-white/60 text-xl leading-relaxed max-w-2xl">
-                            Cada grano ha sido seleccionado individualmente para ofrecer una experiencia que honra la tradición de Roldanillo.
+                        <p className="text-white/60 text-lg md:text-xl leading-relaxed max-w-2xl">
+                            Carta con precios en el Parque Central de Roldanillo, Valle del Cauca: granos de origen, frappés artesanales, lattes fríos, limonadas y postres para tu visita o domicilio.
                         </p>
                     </div>
                 </div>
@@ -84,7 +84,8 @@ const MenuPage: React.FC = () => {
                         return (
                             <article
                                 key={product.id}
-                                className="product-card relative group flex flex-col sm:flex-row items-center sm:items-start gap-8 pb-12 border-b border-white/10"
+                                id={`prod-${product.id}`}
+                                className="product-card relative group flex flex-col sm:flex-row items-center sm:items-start gap-8 pb-12 border-b border-white/10 scroll-mt-28"
                             >
                                 <div className="h-48 w-40 sm:h-48 sm:w-36 shrink-0 rounded-2xl overflow-hidden relative shadow-2xl bg-[#2A1B14]">
                                     {product.image ? (

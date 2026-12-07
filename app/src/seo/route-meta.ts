@@ -28,9 +28,9 @@ const brand = businessProfile.name;
 export const routeMeta: Record<IndexableRoute, RouteMeta> = {
   '/': {
     path: '/',
-    title: `${brand} | Cafetería y Frappés en Roldanillo, Valle`,
+    title: `${brand} | Cafetería y Frappés en Roldanillo`,
     description:
-      'Café de especialidad, frappés, bebidas frías y calientes en el Parque Central de Roldanillo, frente a Lara. Pide a domicilio en línea.',
+      'Tu parada obligada en Roldanillo Pueblo Mágico: frappés, café y postres en el Parque Central (frente a Lara). Domicilios y recogida 8 a.m.–10 p.m.',
     canonical: `${SITE_URL}/`,
     indexable: true,
     outputFile: 'index.html',
@@ -39,9 +39,9 @@ export const routeMeta: Record<IndexableRoute, RouteMeta> = {
   },
   '/menu': {
     path: '/menu',
-    title: `Menú Digital | ${brand} Roldanillo`,
+    title: `Menú con Precios | ${brand} Roldanillo`,
     description:
-      'Menú con precios de Tradicional Coffee en Roldanillo: frappés, café caliente y frío, lattes, capuccinos, granizados y postres.',
+      'Descubre qué tomar en Roldanillo Pueblo Mágico: frappés desde $12.000, espresso, lattes, capuccinos, limonadas y tortas en el Parque Central de Roldanillo.',
     canonical: `${SITE_URL}/menu`,
     indexable: true,
     outputFile: 'menu.html',
@@ -52,7 +52,7 @@ export const routeMeta: Record<IndexableRoute, RouteMeta> = {
     path: '/order',
     title: `Pedir a Domicilio | ${brand} Roldanillo`,
     description:
-      'Pide frappés y café a domicilio en Roldanillo. Arma tu pedido en línea y confírmalo por WhatsApp con Tradicional Coffee.',
+      'Pide frappés (Oreo, Nutella, Milo), cafés fríos y limonadas a domicilio o para recoger en Roldanillo, Valle. Arma tu pedido en línea y confirma por WhatsApp.',
     canonical: `${SITE_URL}/order`,
     indexable: true,
     outputFile: 'order.html',

@@ -18,6 +18,7 @@ Pruebas enfocadas en pulir detalles del Lateral 1 y validar cómo luce el estilo
 
 1. `prueba-02b-lateral1-logo-rayo.png` — **Variante Lateral 1 (`1.50 × 2.70 m`):** Mismo estilo y calidez de `prueba-02-lienzo-acuarela.png`, incorporando el **logo circular oficial** (`app/public/images/logo.webp`), la escultura X de Omar Rayo y la versión artística geométrica de Carlos Villafañe para comparar frente al retrato realista.
 2. `prueba-02c-lateral2-tierra-fauna.png` — **Lateral 2 (`1.50 × 2.70 m`):** La Ermita (toque terracota en acuarela), Cerro Tres Cruces, UNINTEP, caballo criollo colombiano en paso fino sepia, guacharaca, coclí y tordo llanero con sus acentos de color, parapentes en el cielo superior y cierre de marca abajo.
+   - `prueba-02e-lateral2-caballo-competicion.png` — **Variante Caballo de Competición (Lateral 2):** Misma composición con Caballo Criollo Colombiano de exhibición más fuerte, muslos y musculatura muy marcados y moño de competición equina trenzado.
 3. `prueba-02d-atras-puerta-cerrado.png` — **Atrás (`2.02 × 2.70 m`, alta visibilidad):** Validación de la estructura **`1/6` arriba (`logo + TRADICIONAL COFFEE · ROLDANILLO` + parapentes) / `3/6` puerta abatible (postal autocontenida sin cruzar bordes) / `2/6` abajo (samanes/palmeras + `@tradicionalcoffee`) / columna fija izquierda**.
 
 ---

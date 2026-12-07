@@ -92,8 +92,8 @@ const renderFooter = () => `
     <p>Horario: ${escapeHtml(businessProfile.hours.display)} · Teléfono / WhatsApp: ${escapeHtml(businessProfile.phone.display)}</p>
   </footer>`;
 
-const renderProductArticle = (product) => `
-  <article class="py-4 border-b border-white/10">
+const renderProductArticle = (product, includeAnchor = false) => `
+  <article${includeAnchor ? ` id="prod-${escapeHtml(product.id)}"` : ''} class="py-4 border-b border-white/10">
     ${product.image ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt || product.name)}" width="160" height="192" loading="lazy" />` : ''}
     <h3>${escapeHtml(product.name)} — ${escapeHtml(product.price)}</h3>
     <p>${escapeHtml(product.description)}</p>
@@ -113,15 +113,15 @@ const renderHomeBody = () => {
   return `
   <main class="max-w-5xl mx-auto px-6 py-12 space-y-8">
     <section>
-      <p>Hecho en ${escapeHtml(businessProfile.address.locality)}, ${escapeHtml(businessProfile.address.region)}</p>
-      <h1>${escapeHtml(businessProfile.name)} — Cafetería y Frappés en Roldanillo, Valle</h1>
-      <img src="/images/frappehero.webp" alt="Frappé Oreo Tradicional Coffee en Roldanillo" width="420" height="560" fetchpriority="high" />
-      <p>Disfruta café de especialidad, frappés (Oreo, Nutella, Milo, moca, té chai), lattes, capuccinos y bebidas frías en ${escapeHtml(businessProfile.address.reference)}, ${escapeHtml(businessProfile.address.locality)}.</p>
-      <p><a href="/menu">Ver menú digital con precios</a> · <a href="/order">Pedir a domicilio por WhatsApp</a></p>
+      <p>Roldanillo · Pueblo Mágico, ${escapeHtml(businessProfile.address.region)}</p>
+      <h1>Cafetería y frappés en Roldanillo — ${escapeHtml(businessProfile.name)}</h1>
+      <img src="/images/frappehero.webp" alt="Frappé Oreo de Tradicional Coffee en Roldanillo Pueblo Mágico" width="1200" height="1607" fetchpriority="high" />
+      <p>Tu parada obligada si visitas Roldanillo Pueblo Mágico. Disfruta frappés (Oreo, Nutella, Milo, mocca, té chai), café de origen, lattes fríos y postres frente al ${escapeHtml(businessProfile.address.reference)}.</p>
+      <p><a href="/menu">Ver menú digital con precios</a> · <a href="/order">Pedir a domicilio o para recoger</a></p>
     </section>
     <section>
-      <h2>Tu cafetería en el Parque Central de Roldanillo</h2>
-      <p>Estamos ubicados en ${escapeHtml(fullAddress())}, ${escapeHtml(businessProfile.address.reference)}. Abrimos ${escapeHtml(businessProfile.hours.display.toLowerCase())}.</p>
+      <h2>Qué hacer y dónde tomar café en Roldanillo Pueblo Mágico</h2>
+      <p>Estamos en ${escapeHtml(fullAddress())}, ${escapeHtml(businessProfile.address.reference)}: el punto ideal después de recorrer el Parque Central, el Museo Rayo o volar en parapente en Roldanillo. Abrimos ${escapeHtml(businessProfile.hours.display.toLowerCase())}.</p>
     </section>
     <section>
       <h2>Preguntas frecuentes</h2>
@@ -138,15 +138,15 @@ const renderMenuBody = () => {
       return `
       <section>
         <h2>${escapeHtml(label)}</h2>
-        ${items.map(renderProductArticle).join('\n')}
+        ${items.map((item) => renderProductArticle(item, true)).join('\n')}
       </section>`;
     })
     .join('\n');
 
   return `
   <main class="max-w-5xl mx-auto px-6 py-12 space-y-8">
-    <h1>Menú Digital de ${escapeHtml(businessProfile.name)} en Roldanillo</h1>
-    <p>Carta completa con precios actualizados: frappés, café caliente de especialidad, lattes, bebidas frías y postres en el Parque Central de Roldanillo, Valle del Cauca.</p>
+    <h1>Café y Frappés en Roldanillo — Menú Digital ${escapeHtml(businessProfile.name)}</h1>
+    <p>Carta completa con precios en el Parque Central de Roldanillo Pueblo Mágico, Valle del Cauca: frappés, café caliente de especialidad, lattes fríos, limonadas y postres para tu visita o domicilio.</p>
     <p><a href="/order">Armar pedido a domicilio</a> · <a href="/">Volver al inicio</a></p>
     ${sectionsHtml}
   </main>`;
@@ -155,11 +155,11 @@ const renderMenuBody = () => {
 const renderOrderBody = () => `
   <main class="max-w-5xl mx-auto px-6 py-12 space-y-8">
     <h1>Pedir Frappés y Café a Domicilio en Roldanillo</h1>
-    <p>Elige tus bebidas favoritas de ${escapeHtml(businessProfile.name)}, personaliza cantidad o notas de preparación y confirma tu domicilio por WhatsApp en Roldanillo, Valle del Cauca.</p>
+    <p>Elige tus bebidas favoritas de ${escapeHtml(businessProfile.name)} en Roldanillo Pueblo Mágico, personaliza cantidad o notas de preparación y confirma tu pedido a domicilio o para recoger en el Parque Central por WhatsApp.</p>
     <p><a href="/menu">Explorar menú completo</a> · <a href="/">Volver al inicio</a></p>
     <section>
       <h2>Bebidas disponibles para pedir en línea</h2>
-      ${orderProducts.map(renderProductArticle).join('\n')}
+      ${orderProducts.map((item) => renderProductArticle(item)).join('\n')}
     </section>
   </main>`;
 

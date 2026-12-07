@@ -66,7 +66,11 @@ const SocialLocationHub: React.FC = () => {
 
                         <img
                             src="/images/frappe-3d.webp"
-                            alt="Frappé Tradicional Coffee"
+                            alt="Frappé frío de Tradicional Coffee en el Parque Central de Roldanillo"
+                            width={1200}
+                            height={669}
+                            loading="lazy"
+                            decoding="async"
                             className="relative z-10 w-full h-auto drop-shadow-[0_25px_25px_rgba(0,0,0,0.6)] scale-[1.3] md:scale-[1.5] group-hover:-translate-y-3 group-hover:scale-[1.35] md:group-hover:scale-[1.55] transition-all duration-700 ease-out"
                         />
                     </div>

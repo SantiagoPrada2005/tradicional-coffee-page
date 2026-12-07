@@ -20,6 +20,8 @@ export function useRouteSeo(pathname: string): void {
     setMeta('meta[property="og:url"]', 'content', meta.canonical);
     setMeta('meta[property="og:title"]', 'content', meta.title);
     setMeta('meta[property="og:description"]', 'content', meta.description);
+    setMeta('meta[name="twitter:title"]', 'content', meta.title);
+    setMeta('meta[name="twitter:description"]', 'content', meta.description);
     setMeta(
       'meta[name="robots"]',
       'content',

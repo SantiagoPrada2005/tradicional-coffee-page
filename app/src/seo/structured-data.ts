@@ -6,6 +6,7 @@
 import { SITE_URL, businessProfile, localFaqs } from '../data/business-profile.ts';
 import { exploreProducts } from '../data/products.ts';
 import { orderProducts } from '../data/frappes.ts';
+import { routeMeta } from './route-meta.ts';
 import type { Product, ProductCategory } from '../types/product.ts';
 
 type JsonLd = Record<string, unknown>;
@@ -33,6 +34,7 @@ const toMenuItemSchema = (product: Product): JsonLd => {
     '@type': 'MenuItem',
     name: product.name,
     description: product.description,
+    url: `${SITE_URL}/menu#prod-${product.id}`,
   };
   if (product.image) {
     item.image = `${SITE_URL}${product.image}`;
@@ -59,7 +61,9 @@ export const cafeSchema = (): JsonLd => {
     logo: b.logo,
     image: [b.ogImage.url, b.logo],
     telephone: b.phone.e164,
+    email: b.email,
     priceRange: b.priceRange,
+    currenciesAccepted: 'COP',
     servesCuisine: b.servesCuisine,
     hasMenu: `${SITE_URL}/menu`,
     acceptsReservations: false,
@@ -71,7 +75,7 @@ export const cafeSchema = (): JsonLd => {
       postalCode: b.address.postalCode,
       addressCountry: b.address.countryCode,
     },
-    description: `Cafetería en ${b.address.reference}, ${b.address.locality}, ${b.address.region}. Café de especialidad, frappés y bebidas frías y calientes, con pedidos a domicilio.`,
+    description: `Cafetería en ${b.address.reference}, ${b.address.locality} Pueblo Mágico, ${b.address.region}. Café de especialidad, frappés, bebidas frías y calientes, con domicilio y recogida en el local.`,
     geo: {
       '@type': 'GeoCoordinates',
       latitude: b.geo.latitude,
@@ -160,9 +164,8 @@ export const orderWebPageSchema = (): JsonLd => ({
   '@type': 'WebPage',
   '@id': `${SITE_URL}/order#webpage`,
   url: `${SITE_URL}/order`,
-  name: `Pedir a Domicilio | ${businessProfile.name} Roldanillo`,
-  description:
-    'Pide frappés y café a domicilio en Roldanillo. Arma tu pedido en línea y confírmalo por WhatsApp con Tradicional Coffee.',
+  name: routeMeta['/order'].title,
+  description: routeMeta['/order'].description,
   inLanguage: 'es-CO',
   isPartOf: { '@id': WEBSITE_ID },
   about: { '@id': BUSINESS_ID },

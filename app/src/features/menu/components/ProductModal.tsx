@@ -16,17 +16,18 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose })
     const [renderModal, setRenderModal] = useState(isOpen);
     const containerRef = useRef<HTMLDivElement>(null);
 
+    if (isOpen && !renderModal) {
+        setRenderModal(true);
+    }
+
     useEffect(() => {
-        if (isOpen) {
-            setRenderModal(true);
-            if (product) {
-                trackViewContent({
-                    id: product.id,
-                    name: product.name,
-                    price: parseProductPrice(product.price),
-                    category: product.category,
-                });
-            }
+        if (isOpen && product) {
+            trackViewContent({
+                id: product.id,
+                name: product.name,
+                price: parseProductPrice(product.price),
+                category: product.category,
+            });
         }
     }, [isOpen, product]);
 
@@ -82,12 +83,11 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose })
                 </button>
 
                 {/* Product Image Section */}
-                <div className="w-full md:w-5/12 h-[40vh] md:h-auto relative overflow-hidden group">
-                    <div
-                        className="modal-img absolute inset-0 bg-cover bg-center grayscale-[20%] group-hover:grayscale-0 transition-all duration-1000"
-                        style={{ backgroundImage: `url('${product.image}')` }}
-                        role="img"
-                        aria-label={product.alt}
+                <div className="w-full md:w-5/12 h-[40vh] md:h-auto relative overflow-hidden group bg-[#1C110C]">
+                    <img
+                        src={product.image || '/images/logo.webp'}
+                        alt={product.alt || product.name}
+                        className="modal-img w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-1000"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#241710]/80 to-transparent" />
                 </div>

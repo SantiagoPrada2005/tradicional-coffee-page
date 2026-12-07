@@ -108,7 +108,7 @@ async function generateCatalog() {
   const rows = [headers.join(',')];
 
   const STORE_ADDRESS = 'Cra. 7 #7-40, Roldanillo, Valle del Cauca, Colombia';
-  const STORE_COORDINATES = '4.4110,-76.1542';
+  const STORE_COORDINATES = '4.4110203,-76.1541809';
   const DELIVERY_RADIUS = '10 km';
   const POSTAL_CODE = '761520';
 
