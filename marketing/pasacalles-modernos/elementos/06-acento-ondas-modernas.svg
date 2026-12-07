@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <defs>
+    <radialGradient id="gDrop" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#F6EDDA"/>
+      <stop offset="45%" stop-color="#D6BF90"/>
+      <stop offset="100%" stop-color="#7A4F2C"/>
+    </radialGradient>
+  </defs>
+  <path d="M 60 540 C 260 120, 620 40, 1140 160" fill="none" stroke="#D6BF90" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 100 560 C 310 180, 660 100, 1140 215" fill="none" stroke="#503225" stroke-width="6" stroke-linecap="round" stroke-dasharray="22 18"/>
+  <circle cx="240" cy="240" r="34" fill="url(#gDrop)"/>
+  <circle cx="880" cy="110" r="22" fill="url(#gDrop)"/>
+  <circle cx="640" cy="220" r="14" fill="#D6BF90"/>
+  <circle cx="1010" cy="310" r="28" fill="url(#gDrop)"/>
+  <!-- Modern 4-point spark -->
+  <path d="M 480 95 Q 480 135 520 135 Q 480 135 480 175 Q 480 135 440 135 Q 480 135 480 95 Z" fill="#D6BF90"/>
+  <path d="M 1080 420 Q 1080 448 1108 448 Q 1080 448 1080 476 Q 1080 448 1052 448 Q 1080 448 1080 420 Z" fill="#F6EDDA"/>
+</svg>

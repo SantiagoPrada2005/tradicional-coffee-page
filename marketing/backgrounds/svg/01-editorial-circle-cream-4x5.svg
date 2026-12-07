@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <linearGradient id="cream-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f1e4"/>
+      <stop offset="100%" stop-color="#f1e3ca"/>
+    </linearGradient>
+    <linearGradient id="caramel-circle" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#cfa97e"/>
+      <stop offset="100%" stop-color="#b89267"/>
+    </linearGradient>
+    <radialGradient id="drop-fill" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#e5c79e"/>
+      <stop offset="55%" stop-color="#b68756"/>
+      <stop offset="100%" stop-color="#7c5233"/>
+    </radialGradient>
+    <filter id="drop-shadow" x="-30%" y="-30%" width="180%" height="180%">
+      <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#503225" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Clean warm matte cream canvas -->
+  <rect width="1080" height="1350" fill="url(#cream-bg)"/>
+
+  <!-- Oversized asymmetric cropped caramel circle (editorial anchor) -->
+  <circle cx="290" cy="400" r="590" fill="url(#caramel-circle)"/>
+
+  <!-- Delicate glossy caramel/coffee droplets (matching editorial reference) -->
+  <g filter="url(#drop-shadow)">
+    <!-- Top-left droplet -->
+    <ellipse cx="118" cy="215" rx="34" ry="30" transform="rotate(-14 118 215)" fill="url(#drop-fill)"/>
+    <ellipse cx="106" cy="204" rx="11" ry="6" transform="rotate(-24 106 204)" fill="#fff8ec" opacity="0.65"/>
+
+    <!-- Bottom-left droplet -->
+    <ellipse cx="182" cy="1025" rx="40" ry="36" transform="rotate(12 182 1025)" fill="url(#drop-fill)"/>
+    <ellipse cx="168" cy="1012" rx="13" ry="7" transform="rotate(-18 168 1012)" fill="#fff8ec" opacity="0.65"/>
+
+    <!-- Mid-right small droplet -->
+    <ellipse cx="835" cy="775" rx="20" ry="18" transform="rotate(-8 835 775)" fill="url(#drop-fill)"/>
+    <ellipse cx="828" cy="769" rx="6.5" ry="3.5" transform="rotate(-22 828 769)" fill="#fff8ec" opacity="0.65"/>
+  </g>
+</svg>

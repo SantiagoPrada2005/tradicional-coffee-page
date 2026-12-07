@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500cm" height="57cm" viewBox="0 0 5000 570">
+  <defs>
+    <linearGradient id="bgCream" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F6EDDA"/>
+      <stop offset="65%" stop-color="#F1E3CB"/>
+      <stop offset="100%" stop-color="#EBDBC1"/>
+    </linearGradient>
+  </defs>
+  <rect width="5000" height="570" fill="url(#bgCream)"/>
+  <!-- Bold modern asymmetric espresso diagonal anchor on left -->
+  <polygon points="0,0 820,0 690,570 0,570" fill="#2E1910"/>
+  <polygon points="820,0 885,0 755,570 690,570" fill="#CCA975"/>
+  <polygon points="902,0 916,0 786,570 772,570" fill="#2E1910" opacity="0.22"/>
+  <!-- Minimal architectural top & bottom framing rules -->
+  <line x1="940" y1="54" x2="3950" y2="54" stroke="#2E1910" stroke-width="2" opacity="0.18"/>
+  <line x1="940" y1="516" x2="3950" y2="516" stroke="#2E1910" stroke-width="2" opacity="0.18"/>
+  <!-- Soft caramel architectural arch accent -->
+  <circle cx="3880" cy="570" r="360" fill="#CCA975" opacity="0.22"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="soft-cream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#faf4ea"/>
+      <stop offset="100%" stop-color="#f2e4cc"/>
+    </linearGradient>
+    <linearGradient id="warm-sand-arch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfc89f"/>
+      <stop offset="100%" stop-color="#caa978"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clean warm cream backdrop -->
+  <rect width="1080" height="1920" fill="url(#soft-cream)"/>
+
+  <!-- Off-center oversized minimalist capsule arch (leaves clean bottom strip for icons/badges) -->
+  <rect x="-120" y="180" width="960" height="1280" rx="480" fill="url(#warm-sand-arch)"/>
+
+  <!-- Delicate espresso hairline pill accent at bottom center (ready for CTA badge) -->
+  <rect x="370" y="1540" width="340" height="68" rx="34" fill="none" stroke="#503225" stroke-width="2" opacity="0.35"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500cm" height="57cm" viewBox="0 0 5000 570">
+  <defs>
+    <linearGradient id="bgDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#140B07"/>
+      <stop offset="50%" stop-color="#1D110B"/>
+      <stop offset="100%" stop-color="#0D0603"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#CCA975" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#140B07" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="5000" height="570" fill="url(#bgDark)"/>
+  <ellipse cx="2400" cy="285" rx="1400" ry="420" fill="url(#warmGlow)"/>
+  <!-- Architectural Swiss hairline grid -->
+  <g stroke="#D6BF90" stroke-opacity="0.14" stroke-width="2">
+    <line x1="0" y1="68" x2="5000" y2="68"/>
+    <line x1="0" y1="502" x2="5000" y2="502"/>
+    <line x1="690" y1="0" x2="690" y2="570"/>
+    <line x1="3360" y1="0" x2="3360" y2="570"/>
+    <line x1="4480" y1="0" x2="4480" y2="570"/>
+  </g>
+  <!-- Kinetic diagonal accent stripes -->
+  <polygon points="640,0 715,0 605,570 530,570" fill="#CCA975" opacity="0.92"/>
+  <polygon points="735,0 755,0 645,570 625,570" fill="#F6EDDA" opacity="0.35"/>
+  <polygon points="4450,0 4510,0 4400,570 4340,570" fill="#2E1B13"/>
+  <rect x="4480" y="0" width="520" height="570" fill="#180D08"/>
+  <line x1="4480" y1="0" x2="4480" y2="570" stroke="#D6BF90" stroke-width="3" opacity="0.5"/>
+</svg>

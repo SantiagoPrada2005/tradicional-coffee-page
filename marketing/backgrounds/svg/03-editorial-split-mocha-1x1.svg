@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <linearGradient id="cream-sq" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f1e4"/>
+      <stop offset="100%" stop-color="#f0e2c8"/>
+    </linearGradient>
+    <linearGradient id="gold-block" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8be92"/>
+      <stop offset="100%" stop-color="#c09f6e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clean cream base -->
+  <rect width="1080" height="1080" fill="url(#cream-sq)"/>
+
+  <!-- Modern asymmetric editorial color-block sweep -->
+  <path d="M 0 0 L 760 0 C 720 340, 560 560, 320 700 C 190 775, 90 800, 0 810 Z" fill="url(#gold-block)"/>
+
+  <!-- Subtle minimalist bottom-right counter-circle -->
+  <circle cx="960" cy="960" r="240" fill="#503225" opacity="0.08"/>
+</svg>

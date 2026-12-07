@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="cream-banner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f1e4"/>
+      <stop offset="100%" stop-color="#efe0c6"/>
+    </linearGradient>
+    <linearGradient id="espresso-arc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#583829"/>
+      <stop offset="100%" stop-color="#41261b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clean warm cream widescreen canvas -->
+  <rect width="1920" height="1080" fill="url(#cream-banner)"/>
+
+  <!-- Oversized cropped matte espresso circle anchoring the left side -->
+  <circle cx="460" cy="540" r="680" fill="url(#espresso-arc)"/>
+
+  <!-- Subtle warm caramel accent ring segment on the right -->
+  <circle cx="1760" cy="180" r="320" fill="#d6bf90" opacity="0.28"/>
+</svg>

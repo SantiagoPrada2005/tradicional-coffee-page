@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <!-- Modern circular coffee stamp (100% librsvg/Illustrator/Canva safe) -->
+  <circle cx="300" cy="300" r="282" fill="#2E1910"/>
+  <circle cx="300" cy="300" r="260" fill="none" stroke="#CCA975" stroke-width="3.5"/>
+  <circle cx="300" cy="300" r="244" fill="none" stroke="#CCA975" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.7"/>
+
+  <!-- Top & bottom horizontal stamp typography -->
+  <text x="300" y="128" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Avenir Next', Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="6" fill="#CCA975">100% CAFÉ</text>
+  <text x="300" y="162" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Avenir Next', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5" fill="#F6EDDA">COLOMBIANO</text>
+
+  <!-- Center caramel medallion with geometric coffee bean -->
+  <circle cx="300" cy="300" r="112" fill="#CCA975"/>
+  <g transform="translate(300 282) rotate(-22)">
+    <ellipse cx="0" cy="0" rx="38" ry="50" fill="#2E1910"/>
+    <path d="M 0,-48 C -14,-18 14,18 0,48" fill="none" stroke="#CCA975" stroke-width="6.5" stroke-linecap="round"/>
+  </g>
+  <text x="300" y="366" text-anchor="middle" font-family="'Syne', 'Avenir Next', 'Arial Black', sans-serif" font-size="22" font-weight="900" letter-spacing="3.5" fill="#2E1910">ARTESANAL</text>
+
+  <!-- Accent dots at 3 and 9 o'clock -->
+  <circle cx="110" cy="300" r="8" fill="#CCA975"/>
+  <circle cx="490" cy="300" r="8" fill="#CCA975"/>
+
+  <!-- Bottom location stamp -->
+  <text x="300" y="468" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Avenir Next', Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="6" fill="#F6EDDA">ROLDANILLO</text>
+  <text x="300" y="502" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Avenir Next', Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#CCA975">VALLE · COLD HUB</text>
+</svg>

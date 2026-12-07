@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <linearGradient id="dark-matte" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#21140f"/>
+      <stop offset="100%" stop-color="#140c09"/>
+    </linearGradient>
+    <linearGradient id="roast-circle" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#5e3c2c"/>
+      <stop offset="100%" stop-color="#45291d"/>
+    </linearGradient>
+    <radialGradient id="gold-drop" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#f0dcba"/>
+      <stop offset="55%" stop-color="#d6bf90"/>
+      <stop offset="100%" stop-color="#8c6d42"/>
+    </radialGradient>
+    <filter id="dark-drop-shadow" x="-30%" y="-30%" width="180%" height="180%">
+      <feDropShadow dx="4" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Sleek dark matte espresso canvas -->
+  <rect width="1080" height="1350" fill="url(#dark-matte)"/>
+
+  <!-- Oversized cropped roasted coffee circle -->
+  <circle cx="290" cy="410" r="590" fill="url(#roast-circle)"/>
+
+  <!-- Subtle glossy golden-caramel droplets -->
+  <g filter="url(#dark-drop-shadow)">
+    <ellipse cx="122" cy="220" rx="32" ry="28" transform="rotate(-14 122 220)" fill="url(#gold-drop)"/>
+    <ellipse cx="111" cy="210" rx="10" ry="5.5" transform="rotate(-24 111 210)" fill="#ffffff" opacity="0.6"/>
+
+    <ellipse cx="188" cy="1020" rx="38" ry="34" transform="rotate(12 188 1020)" fill="url(#gold-drop)"/>
+    <ellipse cx="175" cy="1008" rx="12" ry="6.5" transform="rotate(-18 175 1008)" fill="#ffffff" opacity="0.6"/>
+
+    <ellipse cx="838" cy="770" rx="19" ry="17" transform="rotate(-8 838 770)" fill="url(#gold-drop)"/>
+    <ellipse cx="831" cy="764" rx="6" ry="3.5" transform="rotate(-22 831 764)" fill="#ffffff" opacity="0.6"/>
+  </g>
+</svg>

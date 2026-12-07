@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="oat-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7efe1"/>
+      <stop offset="100%" stop-color="#eee0c5"/>
+    </linearGradient>
+    <linearGradient id="espresso-circle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a392a"/>
+      <stop offset="100%" stop-color="#43281d"/>
+    </linearGradient>
+    <radialGradient id="espresso-drop" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#8a5a3c"/>
+      <stop offset="55%" stop-color="#503225"/>
+      <stop offset="100%" stop-color="#2b170f"/>
+    </radialGradient>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="180%" height="180%">
+      <feDropShadow dx="4" dy="8" stdDeviation="7" flood-color="#2c1911" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Clean warm matte oat-cream canvas -->
+  <rect width="1080" height="1920" fill="url(#oat-bg)"/>
+
+  <!-- Oversized cropped espresso circle sweeping from upper-left -->
+  <circle cx="240" cy="640" r="690" fill="url(#espresso-circle)"/>
+
+  <!-- Subtle bottom warm sand band for story footer / CTA -->
+  <rect x="0" y="1680" width="1080" height="240" fill="#e9d8bc" opacity="0.45"/>
+
+  <!-- Delicate glossy espresso droplets -->
+  <g filter="url(#soft-shadow)">
+    <ellipse cx="135" cy="310" rx="32" ry="28" transform="rotate(-12 135 310)" fill="url(#espresso-drop)"/>
+    <ellipse cx="123" cy="300" rx="10" ry="5" transform="rotate(-24 123 300)" fill="#f6edda" opacity="0.55"/>
+
+    <ellipse cx="875" cy="1120" rx="24" ry="22" transform="rotate(15 875 1120)" fill="url(#espresso-drop)"/>
+    <ellipse cx="867" cy="1113" rx="7" ry="4" transform="rotate(-20 867 1113)" fill="#f6edda" opacity="0.55"/>
+
+    <ellipse cx="195" cy="1445" rx="38" ry="34" transform="rotate(-16 195 1445)" fill="url(#espresso-drop)"/>
+    <ellipse cx="182" cy="1433" rx="12" ry="6" transform="rotate(-24 182 1433)" fill="#f6edda" opacity="0.55"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="220" viewBox="0 0 1920 220">
+  <!-- Modern Swiss/Editorial product pill cluster -->
+  <g font-family="'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="5">
+    <!-- Pill 1: Solid Dark Espresso -->
+    <rect x="20" y="70" width="280" height="80" rx="40" fill="#2E1910"/>
+    <circle cx="64" cy="110" r="8" fill="#CCA975"/>
+    <text x="174" y="120" text-anchor="middle" fill="#F6EDDA">FRAPPES</text>
+
+    <!-- Pill 2: Caramel Gold -->
+    <rect x="328" y="70" width="340" height="80" rx="40" fill="#CCA975"/>
+    <text x="498" y="120" text-anchor="middle" fill="#2E1910">ICED LATTE</text>
+
+    <!-- Pill 3: Outlined Espresso -->
+    <rect x="696" y="70" width="340" height="80" rx="40" fill="#F6EDDA" stroke="#2E1910" stroke-width="3.5"/>
+    <text x="866" y="120" text-anchor="middle" fill="#2E1910">COLD BREW</text>
+
+    <!-- Pill 4: Terracotta Accent (Cherry Lemonade) -->
+    <rect x="1064" y="70" width="460" height="80" rx="40" fill="#503225"/>
+    <text x="1294" y="120" text-anchor="middle" fill="#F6EDDA">LIMONADA CEREZA</text>
+
+    <!-- Pill 5: Outlined Warm -->
+    <rect x="1552" y="70" width="348" height="80" rx="40" fill="none" stroke="#2E1910" stroke-width="3.5"/>
+    <text x="1726" y="120" text-anchor="middle" fill="#2E1910">CAFÉ DE ORIGEN</text>
+  </g>
+</svg>

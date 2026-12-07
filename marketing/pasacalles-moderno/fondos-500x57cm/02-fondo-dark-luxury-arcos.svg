@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500cm" height="57cm" viewBox="0 0 5000 570">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1C0F0A"/>
+      <stop offset="50%" stop-color="#2E1910"/>
+      <stop offset="100%" stop-color="#1C0F0A"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#CCA975" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#1C0F0A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="5000" height="570" fill="url(#bg2)"/>
+  <circle cx="2500" cy="285" r="680" fill="url(#glow2)"/>
+  <circle cx="120" cy="285" r="560" fill="none" stroke="#CCA975" stroke-width="3" opacity="0.45"/>
+  <circle cx="4880" cy="285" r="560" fill="none" stroke="#CCA975" stroke-width="3" opacity="0.45"/>
+  <rect x="2060" y="24" width="880" height="522" rx="261" fill="none" stroke="#CCA975" stroke-width="3" opacity="0.65"/>
+  <line x1="0" y1="24" x2="5000" y2="24" stroke="#CCA975" stroke-width="1.5" opacity="0.35"/>
+  <line x1="0" y1="546" x2="5000" y2="546" stroke="#CCA975" stroke-width="1.5" opacity="0.35"/>
+</svg>

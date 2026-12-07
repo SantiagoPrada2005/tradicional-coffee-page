@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="360" viewBox="0 0 1400 360">
+  <!-- Modern high-visibility street directional badge for pasacalles -->
+  <rect x="16" y="16" width="1368" height="328" rx="164" fill="#2E1910"/>
+  <rect x="30" y="30" width="1340" height="300" rx="150" fill="none" stroke="#CCA975" stroke-width="3" opacity="0.7"/>
+
+  <!-- Left circular accent with pin icon -->
+  <circle cx="180" cy="180" r="108" fill="#CCA975"/>
+  <g transform="translate(180 180)">
+    <path d="M 0,-50 C -26,-50 -46,-30 -46,-4 C -46,28 0,62 0,62 C 0,62 46,28 46,-4 C 46,-30 26,-50 0,-50 Z" fill="#2E1910"/>
+    <circle cx="0" cy="-6" r="17" fill="#CCA975"/>
+  </g>
+
+  <!-- Bold street-readable copy -->
+  <text x="340" y="128" font-family="'Plus Jakarta Sans', 'Avenir Next', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="9" fill="#CCA975">ROLDANILLO · VALLE</text>
+  <text x="336" y="218" font-family="'Syne', 'Avenir Next', 'Arial Black', sans-serif" font-size="78" font-weight="900" letter-spacing="3" fill="#F6EDDA">A SOLO PASOS</text>
+  <text x="340" y="276" font-family="'Plus Jakarta Sans', 'Avenir Next', Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="4" fill="#D6BF90">TRADICIONAL COFFEE  ·  CAFÉ FRÍO &amp; FRAPPES</text>
+
+  <!-- Modern bold directional arrow -->
+  <g transform="translate(1190 180)">
+    <circle cx="0" cy="0" r="88" fill="#F6EDDA"/>
+    <path d="M -34,0 L 32,0 M 6,-28 L 34,0 L 6,28" fill="none" stroke="#2E1910" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

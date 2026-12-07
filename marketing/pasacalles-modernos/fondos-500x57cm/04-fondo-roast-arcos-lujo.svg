@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500cm" height="57cm" viewBox="0 0 5000 570">
+  <defs>
+    <linearGradient id="bgRoast" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E110A"/>
+      <stop offset="55%" stop-color="#170C06"/>
+      <stop offset="100%" stop-color="#160B05"/>
+    </linearGradient>
+  </defs>
+  <rect width="5000" height="570" fill="url(#bgRoast)"/>
+  <!-- Architectural overlapping rings -->
+  <circle cx="340" cy="285" r="460" fill="#2A170E"/>
+  <circle cx="340" cy="285" r="490" fill="none" stroke="#D6BF90" stroke-width="2" opacity="0.45"/>
+  <circle cx="340" cy="285" r="525" fill="none" stroke="#D6BF90" stroke-width="1.5" opacity="0.2"/>
+  <!-- Sleek horizontal gold rails -->
+  <rect x="920" y="56" width="2950" height="2" fill="#D6BF90" opacity="0.35"/>
+  <rect x="920" y="512" width="2950" height="2" fill="#D6BF90" opacity="0.35"/>
+  <!-- Bottom espresso strip matching cold-brew tabletop -->
+  <rect x="0" y="472" width="5000" height="98" fill="#3B2C24" opacity="0.35"/>
+</svg>

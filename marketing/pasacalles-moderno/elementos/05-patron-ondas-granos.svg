@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500cm" height="57cm" viewBox="0 0 5000 570">
+  <!-- Transparent panoramic modern graphic overlay for 500x57cm pasacalles -->
+  <defs>
+    <radialGradient id="amber-drop" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#F0D3A8"/>
+      <stop offset="55%" stop-color="#C49562"/>
+      <stop offset="100%" stop-color="#7B4E2A"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Architectural editorial hairline grid curves -->
+  <path d="M 0,480 Q 650,120 1420,420 T 2880,220 T 4320,430 T 5000,190" fill="none" stroke="#CCA975" stroke-width="3" opacity="0.45"/>
+  <path d="M 0,515 Q 720,165 1480,455 T 2940,255 T 4380,465 T 5000,225" fill="none" stroke="#9E784E" stroke-width="1.5" stroke-dasharray="10 14" opacity="0.4"/>
+
+  <!-- Modern 4-point editorial sparkles -->
+  <g fill="#CCA975" opacity="0.85">
+    <path d="M 920,90 Q 924,116 950,120 Q 924,124 920,150 Q 916,124 890,120 Q 916,116 920,90 Z"/>
+    <path d="M 2480,68 Q 2483,86 2500,89 Q 2483,92 2480,110 Q 2477,92 2460,89 Q 2477,86 2480,68 Z"/>
+    <path d="M 3820,410 Q 3824,436 3850,440 Q 3824,444 3820,470 Q 3816,444 3790,440 Q 3816,436 3820,410 Z"/>
+  </g>
+
+  <!-- Minimalist coffee droplets -->
+  <g>
+    <circle cx="1220" cy="455" r="22" fill="url(#amber-drop)"/>
+    <ellipse cx="1213" cy="448" rx="7" ry="4" transform="rotate(-25 1213 448)" fill="#FFF8EC" opacity="0.7"/>
+
+    <circle cx="2980" cy="112" r="18" fill="url(#amber-drop)"/>
+    <ellipse cx="2974" cy="106" rx="5.5" ry="3.2" transform="rotate(-25 2974 106)" fill="#FFF8EC" opacity="0.7"/>
+
+    <circle cx="4180" cy="145" r="25" fill="url(#amber-drop)"/>
+    <ellipse cx="4172" cy="137" rx="8" ry="4.5" transform="rotate(-25 4172 137)" fill="#FFF8EC" opacity="0.68"/>
+  </g>
+
+  <!-- Minimalist corner registration marks (Swiss modern print aesthetic) -->
+  <g stroke="#9E784E" stroke-width="2.5" opacity="0.5">
+    <path d="M 48,48 L 88,48 M 48,48 L 48,88"/>
+    <path d="M 4952,48 L 4912,48 M 4952,48 L 4952,88"/>
+    <path d="M 48,522 L 88,522 M 48,522 L 48,482"/>
+    <path d="M 4952,522 L 4912,522 M 4952,522 L 4952,482"/>
+  </g>
+</svg>
