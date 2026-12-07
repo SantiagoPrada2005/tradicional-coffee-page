@@ -1,8 +1,9 @@
 import type { SiteConfig } from '../types';
+import { businessProfile, fullAddress } from './business-profile';
 
 export const siteConfig: SiteConfig = {
     brand: {
-        name: "Tradicional Coffee",
+        name: businessProfile.name,
         shortName: "Tradicional Coffee",
         logo: "/images/logo.webp",
         description: "Disfruta de la tradición del café en cada sorbo.\nLa experiencia definitiva en el corazón de Roldanillo, ofreciendo café artesanal de alta calidad, innovadores granizados y bebidas refrescantes. Un espacio para conectar y crear momentos memorables."
@@ -14,8 +15,8 @@ export const siteConfig: SiteConfig = {
     },
     contact: {
         email: "hola@tradicionalcoldhub.com",
-        phone: "+57 314 777 4388",
-        address: "Roldanillo, Valle del Cauca, Colombia"
+        phone: businessProfile.phone.display,
+        address: fullAddress()
     },
     navigation: {
         header: [
@@ -26,18 +27,18 @@ export const siteConfig: SiteConfig = {
         ],
         actionButton: {
             label: "Cómo llegar",
-            href: "https://www.google.com/maps/search/?api=1&query=Tradicional+Coffee+Roldanillo"
+            href: businessProfile.mapsUrl
         }
     },
     social: {
         instagram: {
             handle: "@tradicionalcoffee",
-            url: "https://www.instagram.com/tradicional_coffee_roldanillo/",
+            url: businessProfile.social.instagram,
             label: "Instagram"
         },
         tiktok: {
-            handle: "Tradicional Cold Hub",
-            url: "https://www.tiktok.com/@tradicionalcoffeerol?_r=1&_t=ZS-946EHHVD9U5",
+            handle: "@tradicionalcoffeerol",
+            url: businessProfile.social.tiktok,
             label: "TikTok"
         },
         generic: [
@@ -56,7 +57,7 @@ export const siteConfig: SiteConfig = {
             { label: "Privacidad", href: "#" },
             { label: "Cookies", href: "#" }
         ],
-        copyright: `© ${new Date().getFullYear()} Tradicional Cold Hub. Todos los derechos reservados.`
+        copyright: `© ${new Date().getFullYear()} Tradicional Coffee. Todos los derechos reservados.`
     },
     newsletter: {
         title: "Únete a más de",

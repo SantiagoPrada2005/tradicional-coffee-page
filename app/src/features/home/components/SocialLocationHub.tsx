@@ -1,6 +1,10 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import ScrollReveal from '../../../components/animations/ScrollReveal';
+import { businessProfile, whatsappUrl } from '../../../data/business-profile';
+
 const SocialLocationHub: React.FC = () => {
+    const { address, hours, phone, mapsUrl, mapsEmbedUrl, social } = businessProfile;
     return (
         <section className="bg-[#1C110C] font-body text-white relative min-h-100dvh flex flex-col justify-between pt-4 pb-24 md:py-4 overflow-hidden">
 
@@ -44,7 +48,7 @@ const SocialLocationHub: React.FC = () => {
 
                     {/* --- IZQUIERDA: TIKTOK --- */}
                     <a
-                        href="https://www.tiktok.com/@tradicionalcoffeerol?_r=1&_t=ZS-95LvyjihScf"
+                        href={social.tiktok}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="relative z-10 flex flex-col items-center gap-1 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
@@ -69,7 +73,7 @@ const SocialLocationHub: React.FC = () => {
 
                     {/* --- DERECHA: INSTAGRAM --- */}
                     <a
-                        href="https://www.instagram.com/tradicional_coffee_roldanillo/"
+                        href={social.instagram}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="relative z-10 flex flex-col items-center gap-1 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
@@ -84,13 +88,18 @@ const SocialLocationHub: React.FC = () => {
                 </ScrollReveal>
 
                 {/* --- 3. BANNER CENTRAL (EXPLORA MENÚ) --- */}
-                <ScrollReveal animation="zoom-in" className="bg-[#3A2818]/90 backdrop-blur-sm rounded-3xl p-5 flex items-center justify-between border border-white/5 group cursor-pointer hover:bg-[#4A3522] transition-colors">
+                <ScrollReveal animation="zoom-in" className="relative bg-[#3A2818]/90 backdrop-blur-sm rounded-3xl p-5 flex items-center justify-between border border-white/5 group cursor-pointer hover:bg-[#4A3522] transition-colors">
                     <div>
                         <span className="font-modern text-[9px] font-bold uppercase tracking-[0.3em] text-[#B89B72] mb-1 block">Explora · Menú Digital</span>
-                        <h3 className="font-display text-xl md:text-2xl text-white italic">Descubre nuestro catálogo completo</h3>
+                        <h3 className="font-display text-xl md:text-2xl text-white italic">
+                            {/* El enlace cubre toda la tarjeta (antes era solo visual, sin destino) */}
+                            <Link to="/menu" className="after:absolute after:inset-0 after:rounded-3xl">
+                                Descubre nuestro catálogo completo
+                            </Link>
+                        </h3>
                     </div>
                     <div className="w-10 h-10 rounded-full bg-[#D4B88E] flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
-                        <span className="material-symbols-outlined text-[#2A1B14] text-lg">arrow_forward</span>
+                        <span aria-hidden="true" className="material-symbols-outlined text-[#2A1B14] text-lg">arrow_forward</span>
                     </div>
                 </ScrollReveal>
 
@@ -99,16 +108,38 @@ const SocialLocationHub: React.FC = () => {
                     {/* Info Card */}
                     <ScrollReveal animation="fade-right" className="bg-[#1C110C]/80 backdrop-blur-sm rounded-[1.5rem] p-6 md:p-8 border border-white/10 w-full h-full flex flex-col justify-center">
                         <span className="font-modern text-[9px] font-bold uppercase tracking-[0.3em] text-[#B89B72] mb-4 block">Encuéntranos</span>
-                        <div className="mb-5">
-                            <span className="text-[10px] text-white/40 uppercase tracking-[0.2em] block mb-1">Dirección</span>
-                            <p className="font-display text-lg md:text-xl text-white italic leading-tight">
-                                Cra. 7 #7-40,<br />Roldanillo, Valle del Cauca
-                            </p>
-                        </div>
-                        <div>
-                            <span className="text-[10px] text-white/40 uppercase tracking-[0.2em] block mb-1">Horario</span>
-                            <p className="text-[#D4B88E] font-medium text-xs md:text-sm">Todos los días 8:00am - 10:00pm</p>
-                        </div>
+                        <address className="not-italic">
+                            <div className="mb-5">
+                                <span className="text-[10px] text-white/40 uppercase tracking-[0.2em] block mb-1">Dirección</span>
+                                <p className="font-display text-lg md:text-xl text-white italic leading-tight">
+                                    {address.street},<br />{address.locality}, {address.region}
+                                </p>
+                                <p className="mt-1 text-white/60 text-xs md:text-sm">{address.reference}</p>
+                            </div>
+                            <div className="mb-5">
+                                <span className="text-[10px] text-white/40 uppercase tracking-[0.2em] block mb-1">Horario</span>
+                                <p className="text-[#D4B88E] font-medium text-xs md:text-sm">{hours.display}</p>
+                            </div>
+                            <div className="mb-6">
+                                <span className="text-[10px] text-white/40 uppercase tracking-[0.2em] block mb-1">WhatsApp</span>
+                                <a
+                                    href={whatsappUrl('Hola, quiero hacer un pedido en Tradicional Coffee')}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-white/90 font-medium text-xs md:text-sm underline decoration-[#D4B88E]/40 underline-offset-4 hover:decoration-[#D4B88E]"
+                                >
+                                    {phone.display}
+                                </a>
+                            </div>
+                        </address>
+                        <a
+                            href={mapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="self-start font-modern text-[10px] font-bold uppercase tracking-[0.25em] rounded-full bg-[#D4B88E] text-[#2A1B14] px-5 py-3 hover:bg-[#E2C38F] transition-colors"
+                        >
+                            Cómo llegar
+                        </a>
                     </ScrollReveal>
 
                     {/* Visítanos Card - Maps Embed */}
@@ -117,7 +148,8 @@ const SocialLocationHub: React.FC = () => {
                             {/* Subtle hover overlay to match the theme */}
                             <div className="absolute inset-0 pointer-events-none z-10 box-border border border-transparent group-hover:border-white/5 transition-colors duration-300 rounded-[1.5rem]"></div>
                             <iframe
-                                src="https://maps.google.com/maps?q=Tradicional%20Coffee%20Roldanillo&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                src={mapsEmbedUrl}
+                                title={`Mapa: ${businessProfile.name} en ${address.locality}`}
                                 width="100%"
                                 height="100%"
                                 style={{ border: 0 }}
@@ -136,7 +168,7 @@ const SocialLocationHub: React.FC = () => {
             <footer className="border-t border-white/5 px-6 py-4 relative z-10 w-full">
                 <div className="max-w-5xl mx-auto flex justify-center items-center text-white/30">
                     <span className="font-modern text-[8px] uppercase tracking-[0.3em] text-center">
-                        © 2026 TRADICIONAL COFFEE · ROLDANILLO, VALLE DEL CAUCA
+                        © {new Date().getFullYear()} {businessProfile.name} · {address.locality}, {address.region}
                     </span>
                 </div>
             </footer>

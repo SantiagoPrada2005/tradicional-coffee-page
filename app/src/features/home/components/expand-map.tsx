@@ -1,6 +1,7 @@
 import type React from "react"
 
 import { useState, useRef } from "react"
+import { businessProfile } from "../../../data/business-profile"
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from "framer-motion"
 
 interface LocationMapProps {
@@ -11,8 +12,8 @@ interface LocationMapProps {
 }
 
 export function LocationMap({
-  location = "Cra. 7 #7-40, Roldanillo",
-  coordinates = "4.4110° N, 76.1542° W",
+  location = `${businessProfile.address.street}, ${businessProfile.address.locality}`,
+  coordinates = `${businessProfile.geo.latitude.toFixed(4)}° N, ${Math.abs(businessProfile.geo.longitude).toFixed(4)}° W`,
   mapUrl,
   className,
 }: LocationMapProps) {

@@ -1,45 +1,50 @@
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es-CO" class="dark">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+  <link rel="icon" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- SEO Primary Meta Tags -->
-  <title>Tradicional Coffee | Café Frío Hecho en Colombia</title>
-  <meta name="title" content="Tradicional Coffee | Café Frío Hecho en Colombia" />
+  <!--
+    SEO: valores del home. `scripts/seo-prerender.mjs` reescribe el bloque
+    entre los marcadores seo:start / seo:end para cada ruta (menu.html,
+    order.html) a partir de src/seo/route-meta.ts y src/data/business-profile.ts.
+  -->
+  <!-- seo:start -->
+  <title>Tradicional Coffee | Cafetería y Frappés en Roldanillo, Valle</title>
   <meta name="description"
-    content="Hecho en Colombia. Enfriado para ti. La mejor experiencia de café frío en la ciudad. Descubre nuestros Frappes, Iced Lattes y más." />
-  <meta name="keywords"
-    content="Frappes, Iced Latte, Espresso Tonic, Coffees, Café Frío, Colombia, Tradicional Coffee, Cold Brew" />
-  <meta name="author" content="Tradicional Coffee" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://tradicional-coffee-page.pages.dev/" />
-
-  <!-- Open Graph / Facebook -->
+    content="Café de especialidad, frappés, bebidas frías y calientes en el Parque Central de Roldanillo, frente a Lara. Pide a domicilio en línea." />
+  <link rel="canonical" href="https://tradicional-coffee.shop/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://tradicional-coffee-page.pages.dev/" />
-  <meta property="og:title" content="Tradicional Coffee | Café Frío Hecho en Colombia" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="Tradicional Coffee" />
+  <meta property="og:url" content="https://tradicional-coffee.shop/" />
+  <meta property="og:title" content="Tradicional Coffee | Cafetería y Frappés en Roldanillo, Valle" />
   <meta property="og:description"
-    content="Hecho en Colombia. Enfriado para ti. La mejor experiencia de café frío en la ciudad." />
-  <meta property="og:image" content="/images/cold_hub_hero_v1.png" />
+    content="Café de especialidad, frappés, bebidas frías y calientes en el Parque Central de Roldanillo, frente a Lara. Pide a domicilio en línea." />
+  <meta property="og:image" content="https://tradicional-coffee.shop/images/og-tradicional-coffee.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://tradicional-coffee.shop/images/og-tradicional-coffee.jpg" />
+  <!-- seo:end -->
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://tradicionalcoffee.com/" />
-  <meta property="twitter:title" content="Tradicional Coffee | Café Frío Hecho en Colombia" />
-  <meta property="twitter:description"
-    content="Hecho en Colombia. Enfriado para ti. La mejor experiencia de café frío en la ciudad." />
-  <meta property="twitter:image" content="/images/cold_hub_hero_v1.png" />
-
-  <!-- Theme Color -->
-  <meta name="theme-color" content="#000000" />
+  <meta name="author" content="Tradicional Coffee" />
+  <meta name="geo.region" content="CO-VAC" />
+  <meta name="geo.placename" content="Roldanillo, Valle del Cauca" />
+  <meta name="theme-color" content="#1C110C" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Solo las familias realmente usadas (display, modern, body). Geist se sirve self-hosted. -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Cormorant+Garamond:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Anton&family=Open+Sans:wght@400;600;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Syne:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Material Symbols recortado a los 5 iconos usados (de ~300 KB a pocos KB). Mantener orden alfabético. -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&icon_names=arrow_back,arrow_forward,close,coffee,coffee_maker&display=block"
     rel="stylesheet">
 </head>
 

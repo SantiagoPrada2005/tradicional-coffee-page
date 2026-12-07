@@ -31,10 +31,15 @@ const MenuPage: React.FC = () => {
             <header className="relative pt-20 pb-32 px-6 overflow-hidden z-10">
 
                 <div className="max-w-7xl mx-auto relative z-10">
-                    <Link to="/" className="menu-back-btn inline-flex items-center gap-3 font-modern text-[10px] font-bold uppercase tracking-[0.3em] text-white/50 hover:text-[#D4B88E] transition-colors mb-20 group">
-                        <span className="material-symbols-outlined text-sm transition-transform group-hover:-translate-x-1">arrow_back</span>
-                        Volver al inicio
-                    </Link>
+                    <div className="flex flex-wrap items-center justify-between gap-4 mb-20">
+                        <Link to="/" className="menu-back-btn inline-flex items-center gap-3 font-modern text-[10px] font-bold uppercase tracking-[0.3em] text-white/50 hover:text-[#D4B88E] transition-colors group">
+                            <span aria-hidden="true" className="material-symbols-outlined text-sm transition-transform group-hover:-translate-x-1">arrow_back</span>
+                            Volver al inicio
+                        </Link>
+                        <Link to="/order" className="font-modern text-[10px] font-bold uppercase tracking-[0.25em] rounded-full bg-[#D4B88E] text-[#1C110C] px-5 py-2.5 hover:bg-white transition-colors">
+                            Pedir a domicilio
+                        </Link>
+                    </div>
 
                     <div className="menu-hero-text max-w-4xl">
                         <span className="font-modern text-xs font-bold uppercase tracking-[0.4em] text-[#D4B88E] mb-6 block">Nuestra Carta</span>
@@ -73,23 +78,28 @@ const MenuPage: React.FC = () => {
 
             {/* Product Listing */}
             <main className="relative max-w-7xl mx-auto px-6 z-10">
+                <h2 className="sr-only">Catálogo de productos</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 lg:gap-x-24 gap-y-16">
                     {filteredProducts.map((product) => {
                         return (
-                            <div
+                            <article
                                 key={product.id}
-                                className="product-card group flex flex-col sm:flex-row items-center sm:items-start gap-8 cursor-pointer pb-12 border-b border-white/10"
-                                onClick={() => handleProductClick(product)}
+                                className="product-card relative group flex flex-col sm:flex-row items-center sm:items-start gap-8 pb-12 border-b border-white/10"
                             >
                                 <div className="h-48 w-40 sm:h-48 sm:w-36 shrink-0 rounded-2xl overflow-hidden relative shadow-2xl bg-[#2A1B14]">
                                     {product.image ? (
-                                        <div
-                                            className="absolute inset-0 bg-cover bg-center grayscale-20 group-hover:grayscale-0 group-hover:scale-110 transition-transform duration-1000 ease-out"
-                                            style={{ backgroundImage: `url('${product.image}')` }}
-                                        ></div>
+                                        <img
+                                            src={product.image}
+                                            alt={product.alt || product.name}
+                                            width={144}
+                                            height={192}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="w-full h-full object-cover grayscale-20 group-hover:grayscale-0 group-hover:scale-110 transition-transform duration-1000 ease-out"
+                                        />
                                     ) : (
                                         <div className="absolute inset-0 flex items-center justify-center text-white/10">
-                                            <span className="material-symbols-outlined text-4xl">coffee</span>
+                                            <span aria-hidden="true" className="material-symbols-outlined text-4xl">coffee</span>
                                         </div>
                                     )}
                                 </div>
@@ -106,13 +116,17 @@ const MenuPage: React.FC = () => {
                                     <div className="flex flex-col sm:flex-row items-center gap-4 mt-6">
                                         <span className="font-modern text-[9px] font-bold uppercase tracking-widest text-[#D4B88E] bg-[#D4B88E]/10 px-3 py-1 rounded-full">{product.category}</span>
                                         <span className="hidden sm:block w-12 h-1 bg-white/10"></span>
-                                        <button className="font-modern text-[9px] font-bold uppercase tracking-[0.2em] text-white/40 group-hover:text-white transition-colors flex items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => handleProductClick(product)}
+                                            className="after:absolute after:inset-0 cursor-pointer font-modern text-[9px] font-bold uppercase tracking-[0.2em] text-white/40 group-hover:text-white transition-colors flex items-center gap-2"
+                                        >
                                             Ver detalles
-                                            <span className="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                                            <span aria-hidden="true" className="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">arrow_forward</span>
                                         </button>
                                     </div>
                                 </div>
-                            </div>
+                            </article>
                         );
                     })}
                 </div>

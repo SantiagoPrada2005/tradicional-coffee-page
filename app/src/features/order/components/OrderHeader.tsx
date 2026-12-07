@@ -36,8 +36,15 @@ export const OrderHeader: React.FC = () => {
         </div>
       </div>
 
-      {/* Order Pill (Cart Summary) */}
-      <motion.button
+      {/* Order Pill (Cart Summary) & Menu Link */}
+      <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <Link
+          to="/menu"
+          className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full border border-[#E2C38F]/20 text-[11px] font-['Syne'] font-semibold uppercase tracking-wider text-[#E2C38F]/85 hover:text-[#E2C38F] hover:bg-[#422B19]/60 transition-colors"
+        >
+          Menú
+        </Link>
+        <motion.button
         type="button"
         whileTap={{ scale: 0.95 }}
         whileHover={{ scale: 1.02 }}
@@ -76,6 +83,7 @@ export const OrderHeader: React.FC = () => {
           )}
         </div>
       </motion.button>
+      </div>
     </header>
   );
 };

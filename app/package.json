@@ -7,7 +7,9 @@
     "dev": "vite --host",
     "generate:catalog": "node scripts/generate-catalog.mjs",
     "prebuild": "npm run generate:catalog",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run seo:prerender",
+    "seo:prerender": "node scripts/seo-prerender.mjs",
+    "generate:og-image": "node scripts/generate-og-image.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "optimize:images": "node scripts/optimize-images.mjs"

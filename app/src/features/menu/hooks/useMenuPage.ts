@@ -55,24 +55,25 @@ export function useMenuPage(containerRef: React.RefObject<HTMLDivElement | null>
     const closeModal = () => setIsModalOpen(false);
 
     useGSAP(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
         // Timeline para la animación de entrada del header y filtros
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-        tl.from('.menu-back-btn', { opacity: 0, x: -20, duration: 0.6 })
-            .from('.menu-hero-text > *', { y: 30, opacity: 0, duration: 0.8, stagger: 0.15 }, '-=0.4')
-            .from('.filter-btn', { y: 20, opacity: 0, duration: 0.5, stagger: 0.1 }, '-=0.5');
+        tl.from('.menu-back-btn', { x: -16, duration: 0.5 })
+            .from('.menu-hero-text > *', { y: 20, duration: 0.7, stagger: 0.12 }, '-=0.35')
+            .from('.filter-btn', { y: 12, duration: 0.4, stagger: 0.06 }, '-=0.4');
 
-        // ScrollTrigger para las tarjetas de productos
+        // ScrollTrigger para las tarjetas de productos sin ocultar el DOM inicial (opacity: 1)
         gsap.utils.toArray('.product-card').forEach((card: unknown) => {
             gsap.from(card as HTMLElement, {
                 scrollTrigger: {
                     trigger: card as HTMLElement,
-                    start: "top 85%",
+                    start: "top 90%",
                     toggleActions: "play none none none"
                 },
-                y: 40,
-                opacity: 0,
-                duration: 0.8,
+                y: 24,
+                duration: 0.7,
                 ease: 'power3.out'
             });
         });

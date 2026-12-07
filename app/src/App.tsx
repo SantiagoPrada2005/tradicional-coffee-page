@@ -2,18 +2,33 @@ import { useEffect, lazy, Suspense } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import ColdHubHero from './features/home/components/ColdHubHero'
 import SocialLocationHub from './features/home/components/SocialLocationHub'
-import MenuPage from './features/menu/components/MenuPage'
-import OrderPage from './features/order/components/OrderPage'
-import { siteConfig } from './data/site-config'
+import LocalSeoSection from './features/home/components/LocalSeoSection'
 import { LandingAccordionItem } from './features/menu/components/interactive-image-accordion'
 import MobileOrderFloatingCta from './features/home/components/MobileOrderFloatingCta'
 import { initMetaPixel, trackPageView } from './lib/metaPixel'
 import { captureAttribution, trackAnalyticsPageView } from './lib/analytics'
+import { useRouteSeo } from './seo/useRouteSeo'
 
+// Code-splitting por ruta: el home no descarga la lógica del menú ni del pedido.
+const MenuPage = lazy(() => import('./features/menu/components/MenuPage'));
+const OrderPage = lazy(() => import('./features/order/components/OrderPage'));
 const AdminDashboard = lazy(() => import('./features/admin/pages/AdminDashboard'));
+
+const RouteFallback = () => <div className="min-h-screen bg-[#1C110C]" aria-busy="true" />;
+
+/** Espera a que el elemento exista (las rutas lazy montan de forma asíncrona). */
+const scrollToHash = (id: string, attemptsLeft = 20) => {
+  const element = document.getElementById(id);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  } else if (attemptsLeft > 0) {
+    window.setTimeout(() => scrollToHash(id, attemptsLeft - 1), 100);
+  }
+};
 
 function App() {
   const location = useLocation();
+  useRouteSeo(location.pathname);
 
   useEffect(() => {
     initMetaPixel();
@@ -26,25 +41,12 @@ function App() {
   }, [location.pathname, location.search]);
 
   useEffect(() => {
-    if (location.pathname === '/') {
-      document.title = `${siteConfig.brand.name} | Café Frío Hecho en Colombia`;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute('content', siteConfig.brand.description);
-      }
-    } else if (location.pathname === '/order') {
-      document.title = `${siteConfig.brand.name} | Pedir Frappes`;
+    if (location.pathname === '/order') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     if (location.hash) {
-      setTimeout(() => {
-        const id = location.hash.replace('#', '');
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
+      scrollToHash(decodeURIComponent(location.hash.slice(1)));
     } else if (location.pathname === '/') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -61,14 +63,15 @@ function App() {
             <section id="accordion" className="w-full">
               <LandingAccordionItem />
             </section>
+            <LocalSeoSection />
             <section id="social" className="w-full">
               <SocialLocationHub />
             </section>
             <MobileOrderFloatingCta />
           </>
         } />
-        <Route path="/menu" element={<MenuPage />} />
-        <Route path="/order" element={<OrderPage />} />
+        <Route path="/menu" element={<Suspense fallback={<RouteFallback />}><MenuPage /></Suspense>} />
+        <Route path="/order" element={<Suspense fallback={<RouteFallback />}><OrderPage /></Suspense>} />
         <Route
           path="/admin"
           element={

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { accordionItems } from '../../../data/products';
 import type { AccordionItemData } from '../../../types';
 
@@ -74,19 +75,19 @@ export function LandingAccordionItem() {
 
           {/* Left Side: Text Content */}
           <div className="w-full md:w-1/2 text-center md:text-left">
-            <h1 className="font-display italic text-5xl md:text-6xl lg:text-[4rem] font-extrabold text-white leading-tight">
+            <h2 className="font-display italic text-5xl md:text-6xl lg:text-[4rem] font-extrabold text-white leading-tight">
               Los más <span className="text-coffee-dark">pedidos</span>
-            </h1>
+            </h2>
             <p className="mt-6 text-lg font-body text-white/90 max-w-xl mx-auto md:mx-0">
               Disfruta de nuestros productos más populares, elaborados con pasión y los mejores ingredientes para brindarte una experiencia inolvidable.
             </p>
             <div className="mt-8">
-              <a
-                href="#menu"
+              <Link
+                to="/menu"
                 className="inline-block bg-coffee-dark text-coffee-gold font-modern text-[11px] font-bold tracking-[0.2em] uppercase px-8 py-4 rounded-full shadow-lg hover:bg-white hover:text-coffee-dark transition-colors duration-300"
               >
                 Ver Menú
-              </a>
+              </Link>
             </div>
           </div>
 

@@ -18,12 +18,12 @@ interface ScrollRevealProps {
 }
 
 const animationConfigs: Record<AnimationType, gsap.TweenVars> = {
-    'fade-up': { y: 40, opacity: 0 },
-    'fade-down': { y: -40, opacity: 0 },
-    'fade-left': { x: -40, opacity: 0 },
-    'fade-right': { x: 40, opacity: 0 },
-    'zoom-in': { scale: 0.85, opacity: 0 },
-    'zoom-out': { scale: 1.15, opacity: 0 },
+    'fade-up': { y: 24 },
+    'fade-down': { y: -24 },
+    'fade-left': { x: -24 },
+    'fade-right': { x: 24 },
+    'zoom-in': { scale: 0.94 },
+    'zoom-out': { scale: 1.06 },
 };
 
 const ScrollReveal: React.FC<ScrollRevealProps> = ({
@@ -40,6 +40,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
     useGSAP(() => {
         const el = containerRef.current;
         if (!el) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         const fromVars = animationConfigs[animation];
 
@@ -52,7 +53,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
                 ease: 'power3.out',
                 scrollTrigger: {
                     trigger: el,
-                    start: 'top 85%',
+                    start: 'top 90%',
                     toggleActions: 'play none none none',
                 },
             });
@@ -64,7 +65,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
                 ease: 'power3.out',
                 scrollTrigger: {
                     trigger: el,
-                    start: 'top 85%',
+                    start: 'top 90%',
                     toggleActions: 'play none none none',
                 },
             });

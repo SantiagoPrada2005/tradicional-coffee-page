@@ -1,0 +1,77 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/admin/links",
+      "mountPath": "/api/admin",
+      "method": "DELETE",
+      "module": [
+        "api/admin/links.ts:onRequestDelete"
+      ]
+    },
+    {
+      "routePath": "/api/admin/links",
+      "mountPath": "/api/admin",
+      "method": "GET",
+      "module": [
+        "api/admin/links.ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/admin/links",
+      "mountPath": "/api/admin",
+      "method": "POST",
+      "module": [
+        "api/admin/links.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/admin/links",
+      "mountPath": "/api/admin",
+      "method": "PUT",
+      "module": [
+        "api/admin/links.ts:onRequestPut"
+      ]
+    },
+    {
+      "routePath": "/api/admin/me",
+      "mountPath": "/api/admin",
+      "method": "GET",
+      "module": [
+        "api/admin/me.ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/admin/metrics",
+      "mountPath": "/api/admin",
+      "method": "GET",
+      "module": [
+        "api/admin/metrics.ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/metrics/track",
+      "mountPath": "/api/metrics",
+      "method": "POST",
+      "module": [
+        "api/metrics/track.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/capi",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/capi.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/l/:slug",
+      "mountPath": "/l",
+      "method": "GET",
+      "module": [
+        "l/[slug].ts:onRequestGet"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

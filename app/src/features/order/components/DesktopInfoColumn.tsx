@@ -34,7 +34,7 @@ export const DesktopInfoColumn: React.FC<DesktopInfoColumnProps> = ({ product })
 
       {/* Main Title (Huge Display) */}
       <AnimatePresence mode="wait">
-        <motion.h1
+        <motion.h2
           key={product.id + '-name'}
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
@@ -43,7 +43,7 @@ export const DesktopInfoColumn: React.FC<DesktopInfoColumnProps> = ({ product })
           className="font-['Cormorant_Garamond'] text-6xl xl:text-7xl font-bold text-[#F4EDDF] tracking-tight leading-[1.02] mb-4"
         >
           {product.name}
-        </motion.h1>
+        </motion.h2>
       </AnimatePresence>
 
       {/* Description */}

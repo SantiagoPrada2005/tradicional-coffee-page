@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /l/
 
-Sitemap: https://tradicional-coffee-page.pages.dev/sitemap.xml
+Sitemap: https://tradicional-coffee.shop/sitemap.xml

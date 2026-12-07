@@ -45,7 +45,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
     <div className="w-full max-w-md mx-auto flex flex-col items-center text-center px-3 sm:px-4 z-10 flex-shrink-0">
       {/* Main Title (Product Name - Styled like Pen Design) */}
       <AnimatePresence mode="wait">
-        <motion.h1
+        <motion.h2
           key={product.id + '-title'}
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
@@ -54,7 +54,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
           className="font-['Cormorant_Garamond'] text-2xl xs:text-3xl sm:text-4xl font-bold italic text-[#F4EDDF] tracking-tight leading-none mb-0"
         >
           {product.name}
-        </motion.h1>
+        </motion.h2>
       </AnimatePresence>
 
       {/* Description tightly attached below title */}

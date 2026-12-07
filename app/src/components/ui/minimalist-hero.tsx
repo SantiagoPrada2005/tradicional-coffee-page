@@ -155,13 +155,13 @@ export const MinimalistHero = ({
           {logoText}
         </div>
 
-        <div className="header-element hidden md:flex items-center space-x-10">
+        <nav aria-label="Navegación principal" className="header-element hidden md:flex items-center space-x-10">
           {navLinks.map((link) => (
             <NavLink key={link.label} href={link.href}>
               {link.label}
             </NavLink>
           ))}
-        </div>
+        </nav>
       </header>
 
       {/* Main Content Area */}
@@ -190,6 +190,8 @@ export const MinimalistHero = ({
             ref={imageRef}
             src={imageSrc}
             alt={imageAlt}
+            fetchPriority="high"
+            decoding="async"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
             className="relative z-50 h-auto w-[220px] md:w-[420px] origin-center object-cover -rotate-6"

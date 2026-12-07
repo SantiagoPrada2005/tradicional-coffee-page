@@ -188,6 +188,9 @@ const OrderPageContent: React.FC = () => {
 
       {/* Main Experience Layout */}
       <main className="flex-1 flex items-center justify-center z-10 w-full max-w-7xl mx-auto px-2 sm:px-4 min-h-0 overflow-hidden my-auto py-1">
+        <h1 className="sr-only">
+          Pedir frappés y café a domicilio en Roldanillo — Tradicional Coffee
+        </h1>
         {/* Desktop 3-Column Layout (Cockpit) */}
         <div className="hidden lg:grid grid-cols-[340px_1fr_340px] items-center gap-6 xl:gap-10 w-full">
           {/* Left Column: Product Info */}
