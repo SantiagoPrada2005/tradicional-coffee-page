@@ -1,4 +1,4 @@
-import type { Product, AccordionItemData } from '../types';
+import type { Product } from '../types';
 
 
 //menu completo
@@ -54,34 +54,4 @@ export const exploreProducts: Product[] = [
     // DELICIAS
     { id: 38, name: "Torta", description: "Porción fresca de torta artesanal del día, perfecta para acompañar tu café o latte.", price: "$4.000", image: "/images/torta.webp", alt: "Porción de torta artesanal en Tradicional Coffee Roldanillo", category: 'dessert' },
     { id: 39, name: "Cuaresmeros", description: "Panecillos crujientes de tradición vallecaucana ideales para acompañar el café caliente.", price: "$1.200", image: "", alt: "Cuaresmeros tradicionales del Valle en Roldanillo", category: 'dessert' }
-];
-
-
-//los mas pedidos 
-export const accordionItems: AccordionItemData[] = [
-    {
-        id: 1,
-        title: 'Frappé',
-        imageUrl: "/images/frappe-oreo.webp",
-    },
-    {
-        id: 2,
-        title: 'Café',
-        imageUrl: "/images/torta.webp",
-    },
-    {
-        id: 3,
-        title: 'Latte',
-        imageUrl: "/images/latte-frio.webp",
-    },
-    {
-        id: 4,
-        title: 'Bebidas Calientes',
-        imageUrl: "/images/chocolatemars.webp",
-    },
-    {
-        id: 5,
-        title: 'Bebidas Frías',
-        imageUrl: "/images/limonada-cereza.webp",
-    },
 ];

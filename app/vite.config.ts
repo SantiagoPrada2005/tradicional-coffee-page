@@ -30,17 +30,35 @@ export default defineConfig({
     },
   },
   build: {
+    sourcemap: true,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (!id.includes('node_modules')) return;
-          if (id.includes('react-router') || id.includes('react-dom') || /[/\\]react[/\\]/.test(id)) {
+          const pkgPath = id.split('node_modules/').pop();
+          if (!pkgPath || pkgPath === id) return;
+          if (
+            pkgPath.startsWith('react/') ||
+            pkgPath.startsWith('react-dom/') ||
+            pkgPath.startsWith('react-router/') ||
+            pkgPath.startsWith('react-router-dom/') ||
+            pkgPath.startsWith('scheduler/')
+          ) {
             return 'react-vendor';
           }
-          if (id.includes('framer-motion') || id.includes('gsap') || id.includes('motion')) {
+          if (
+            pkgPath.startsWith('framer-motion/') ||
+            pkgPath.startsWith('motion-dom/') ||
+            pkgPath.startsWith('motion-utils/') ||
+            pkgPath.startsWith('gsap/') ||
+            pkgPath.startsWith('@gsap/')
+          ) {
             return 'motion-vendor';
           }
-          if (id.includes('lucide-react') || id.includes('radix-ui')) {
+          if (
+            pkgPath.startsWith('lucide-react/') ||
+            pkgPath.startsWith('radix-ui/') ||
+            pkgPath.startsWith('@radix-ui/')
+          ) {
             return 'ui-vendor';
           }
         },

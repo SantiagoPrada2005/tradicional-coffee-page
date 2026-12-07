@@ -40,16 +40,9 @@
   <meta name="geo.placename" content="Roldanillo, Valle del Cauca" />
   <meta name="theme-color" content="#1C110C" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Solo las familias realmente usadas (display, modern, body). Geist se sirve self-hosted. -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Syne:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <!-- Material Symbols recortado a los 5 iconos usados (de ~300 KB a pocos KB). Mantener orden alfabético. -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&icon_names=arrow_back,arrow_forward,close,coffee,coffee_maker&display=block"
-    rel="stylesheet">
+  <!-- Fuentes self-hosted en /fonts/*.woff2: preload solo las 2 críticas above-the-fold -->
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 
 <body>

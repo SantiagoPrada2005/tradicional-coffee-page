@@ -130,7 +130,7 @@ async function optimizeImage(filePath, relativePath) {
   const ext = path.extname(filePath).toLowerCase();
   const fileName = path.basename(filePath);
   if (!['.jpg', '.jpeg', '.png', '.webp'].includes(ext)) return null;
-  if (GENERATED_VARIANT_RE.test(fileName)) return null;
+  if (GENERATED_VARIANT_RE.test(fileName) || fileName.startsWith('og-tradicional-coffee')) return null;
 
   const dirName = path.dirname(filePath);
   

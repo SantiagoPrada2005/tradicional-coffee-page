@@ -69,9 +69,11 @@ const renderSeoBlock = (meta) => {
     `<meta name="twitter:image" content="${og.url}" />`,
     `<script type="application/ld+json">${safeJson(structuredDataFor(meta.path))}</script>`,
   ];
-  // LCP: solo el home muestra la imagen del hero en el primer viewport.
+  // LCP: solo el home muestra la imagen del hero en el primer viewport (variantes responsivas AVIF).
   if (meta.path === '/') {
-    lines.push('<link rel="preload" as="image" href="/images/frappehero.webp" fetchpriority="high" />');
+    lines.push(
+      '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/frappehero-440w.avif 440w, /images/frappehero-840w.avif 840w" imagesizes="(max-width: 767px) 220px, 420px" fetchpriority="high" />'
+    );
   }
   return `<!-- seo:start -->\n    ${lines.join('\n    ')}\n    <!-- seo:end -->`;
 };
@@ -115,7 +117,11 @@ const renderHomeBody = () => {
     <section>
       <p>Roldanillo · Pueblo Mágico, ${escapeHtml(businessProfile.address.region)}</p>
       <h1>Cafetería y frappés en Roldanillo — ${escapeHtml(businessProfile.name)}</h1>
-      <img src="/images/frappehero.webp" alt="Frappé Oreo de Tradicional Coffee en Roldanillo Pueblo Mágico" width="1200" height="1607" fetchpriority="high" />
+      <picture>
+        <source type="image/avif" srcset="/images/frappehero-440w.avif 440w, /images/frappehero-840w.avif 840w" sizes="(max-width: 767px) 220px, 420px" />
+        <source type="image/webp" srcset="/images/frappehero-440w.webp 440w, /images/frappehero-840w.webp 840w" sizes="(max-width: 767px) 220px, 420px" />
+        <img src="/images/frappehero-840w.webp" alt="Frappé Oreo de Tradicional Coffee en Roldanillo Pueblo Mágico" width="420" height="562" fetchpriority="high" decoding="async" />
+      </picture>
       <p>Tu parada obligada si visitas Roldanillo Pueblo Mágico. Disfruta frappés (Oreo, Nutella, Milo, mocca, té chai), café de origen, lattes fríos y postres frente al ${escapeHtml(businessProfile.address.reference)}.</p>
       <p><a href="/menu">Ver menú digital con precios</a> · <a href="/order">Pedir a domicilio o para recoger</a></p>
     </section>

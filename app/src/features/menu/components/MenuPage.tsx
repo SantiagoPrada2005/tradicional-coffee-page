@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Coffee } from 'lucide-react';
 import ProductModal from './ProductModal';
 import { useMenuPage } from '../hooks/useMenuPage';
 
@@ -33,7 +34,7 @@ const MenuPage: React.FC = () => {
                 <div className="max-w-7xl mx-auto relative z-10">
                     <div className="flex flex-wrap items-center justify-between gap-4 mb-20">
                         <Link to="/" className="menu-back-btn inline-flex items-center gap-3 font-modern text-[10px] font-bold uppercase tracking-[0.3em] text-white/50 hover:text-[#D4B88E] transition-colors group">
-                            <span aria-hidden="true" className="material-symbols-outlined text-sm transition-transform group-hover:-translate-x-1">arrow_back</span>
+                            <ArrowLeft aria-hidden="true" className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
                             Volver al inicio
                         </Link>
                         <Link to="/order" className="font-modern text-[10px] font-bold uppercase tracking-[0.25em] rounded-full bg-[#D4B88E] text-[#1C110C] px-5 py-2.5 hover:bg-white transition-colors">
@@ -100,7 +101,7 @@ const MenuPage: React.FC = () => {
                                         />
                                     ) : (
                                         <div className="absolute inset-0 flex items-center justify-center text-white/10">
-                                            <span aria-hidden="true" className="material-symbols-outlined text-4xl">coffee</span>
+                                            <Coffee aria-hidden="true" className="w-9 h-9" />
                                         </div>
                                     )}
                                 </div>
@@ -123,7 +124,7 @@ const MenuPage: React.FC = () => {
                                             className="after:absolute after:inset-0 cursor-pointer font-modern text-[9px] font-bold uppercase tracking-[0.2em] text-white/40 group-hover:text-white transition-colors flex items-center gap-2"
                                         >
                                             Ver detalles
-                                            <span aria-hidden="true" className="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                                            <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                                         </button>
                                     </div>
                                 </div>
@@ -134,7 +135,7 @@ const MenuPage: React.FC = () => {
 
                 {filteredProducts.length === 0 && (
                     <div className="py-40 text-center">
-                        <span className="material-symbols-outlined text-6xl text-white/10 mb-6">coffee_maker</span>
+                        <Coffee aria-hidden="true" className="w-14 h-14 mx-auto text-white/10 mb-6" />
                         <p className="font-modern text-sm uppercase tracking-widest text-white/40">Próximamente más sabores en esta categoría</p>
                     </div>
                 )}

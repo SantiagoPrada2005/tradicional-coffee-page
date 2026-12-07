@@ -17,6 +17,65 @@ export interface PixelProductPayload {
 }
 
 let isInitialized = false;
+let isScriptInjected = false;
+
+const PIXEL_SCRIPT_URL = 'https://connect.facebook.net/en_US/fbevents.js';
+
+function injectMetaPixelScript(): void {
+  if (isScriptInjected || typeof document === 'undefined') return;
+  isScriptInjected = true;
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = PIXEL_SCRIPT_URL;
+  const firstScript = document.getElementsByTagName('script')[0];
+  if (firstScript?.parentNode) {
+    firstScript.parentNode.insertBefore(script, firstScript);
+  } else {
+    document.head.appendChild(script);
+  }
+}
+
+function scheduleMetaPixelScriptLoad(): void {
+  if (typeof window === 'undefined' || isScriptInjected) return;
+
+  let fallbackTimer: number | undefined;
+  const interactionEvents: Array<keyof WindowEventMap> = [
+    'pointerdown',
+    'keydown',
+    'touchstart',
+    'scroll',
+  ];
+
+  const trigger = () => {
+    if (fallbackTimer !== undefined) {
+      window.clearTimeout(fallbackTimer);
+    }
+    interactionEvents.forEach((evt) => window.removeEventListener(evt, trigger));
+    injectMetaPixelScript();
+  };
+
+  interactionEvents.forEach((evt) => {
+    window.addEventListener(evt, trigger, { once: true, passive: true });
+  });
+
+  const scheduleIdle = () => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      win.requestIdleCallback(trigger, { timeout: 2500 });
+    } else {
+      fallbackTimer = window.setTimeout(trigger, 2500);
+    }
+  };
+
+  if (document.readyState === 'complete') {
+    scheduleIdle();
+  } else {
+    window.addEventListener('load', scheduleIdle, { once: true });
+  }
+}
 
 // Meta Conversions API (CAPI) is currently deactivated.
 // Set VITE_ENABLE_CAPI="true" in environment variables if required in the future.
@@ -121,23 +180,20 @@ export const initMetaPixel = (pixelId?: string): void => {
     return;
   }
 
+  // Create lightweight fbq command queue synchronously so early events are never lost,
+  // while deferring the 270KB external script download until idle or first interaction.
   /* eslint-disable */
-  (function (f: any, b: any, e: any, v: any, n?: any, t?: any, s?: any) {
+  (function (f: any) {
     if (f.fbq) return;
-    n = f.fbq = function () {
+    const n: any = (f.fbq = function () {
       n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-    };
+    });
     if (!f._fbq) f._fbq = n;
     n.push = n;
     n.loaded = !0;
     n.version = '2.0';
     n.queue = [];
-    t = b.createElement(e);
-    t.async = !0;
-    t.src = v;
-    s = b.getElementsByTagName(e)[0];
-    s.parentNode?.insertBefore(t, s);
-  })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  })(window);
   /* eslint-enable */
 
   const fbq = getFbq();
@@ -146,8 +202,9 @@ export const initMetaPixel = (pixelId?: string): void => {
     fbq('set', 'autoConfig', false, id);
     fbq('init', id);
     isInitialized = true;
+    scheduleMetaPixelScriptLoad();
     if (import.meta.env.DEV) {
-      console.info(`[Meta Pixel] Initialized with ID: ${id} (autoConfig: false)`);
+      console.info(`[Meta Pixel] Queued init with ID: ${id} (deferred script load)`);
     }
   }
 };

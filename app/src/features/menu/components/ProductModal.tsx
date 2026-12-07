@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { X } from 'lucide-react';
 import type { Product } from '../../../types';
 import { siteConfig } from '../../../data/site-config';
 import { trackViewContent } from '../../../lib/metaPixel';
@@ -76,10 +77,12 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose })
             >
                 {/* Close Button */}
                 <button
+                    type="button"
+                    aria-label="Cerrar detalle del producto"
                     onClick={onClose}
                     className="absolute top-6 right-6 z-50 h-12 w-12 rounded-full bg-white/10 text-white/60 flex items-center justify-center hover:bg-white/20 hover:text-white transition-all duration-500 backdrop-blur-md"
                 >
-                    <span className="material-symbols-outlined">close</span>
+                    <X aria-hidden="true" className="w-5 h-5" />
                 </button>
 
                 {/* Product Image Section */}

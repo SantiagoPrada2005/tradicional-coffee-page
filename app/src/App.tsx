@@ -47,24 +47,26 @@ function App() {
 
     if (location.hash) {
       scrollToHash(decodeURIComponent(location.hash.slice(1)));
-    } else if (location.pathname === '/') {
+    } else if (location.pathname === '/' && window.scrollY > 0) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [location]);
 
   return (
-    <div className="flex flex-col w-full h-screen">
+    <div className="flex flex-col w-full min-h-screen">
       <Routes>
         <Route path="/" element={
           <>
             <section id="hero" className="w-full">
               <ColdHubHero />
             </section>
-            <section id="accordion" className="w-full">
+            <section id="accordion" className="w-full defer-section">
               <LandingAccordionItem />
             </section>
-            <LocalSeoSection />
-            <section id="social" className="w-full">
+            <div className="defer-section">
+              <LocalSeoSection />
+            </div>
+            <section id="social" className="w-full defer-section">
               <SocialLocationHub />
             </section>
             <MobileOrderFloatingCta />
