@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronUp, ArrowRight } from 'lucide-react';
 import { useOrder } from '../context/useOrder';
-import { formatCurrency, generateWhatsAppOrderUrl, trackOrderPlacement } from '../utils/whatsapp';
+import { formatCurrency, generateWhatsAppOrderUrl, trackCheckoutStart, trackOrderPlacement } from '../utils/whatsapp';
 
 export const OrderBar: React.FC = () => {
   const {
@@ -19,6 +19,7 @@ export const OrderBar: React.FC = () => {
   const handleDirectWhatsApp = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (cart.length === 0) return;
+    trackCheckoutStart(cart, totalAmount, totalCount);
     if (!deliveryAddress.trim()) {
       setIsAddressModalOpen(true);
       return;

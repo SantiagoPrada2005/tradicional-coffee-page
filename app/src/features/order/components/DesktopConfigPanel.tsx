@@ -4,7 +4,7 @@ import { Plus, Check, ArrowRight, MessageSquarePlus, Edit3, MapPin } from 'lucid
 import type { Product } from '../../../types/product';
 import { useOrder } from '../context/useOrder';
 import { Stepper } from './Stepper';
-import { formatCurrency, generateWhatsAppOrderUrl, trackOrderPlacement } from '../utils/whatsapp';
+import { formatCurrency, generateWhatsAppOrderUrl, trackCheckoutStart, trackOrderPlacement } from '../utils/whatsapp';
 import { parseProductPrice } from '../../../data/frappes';
 import { trackAddToCart } from '../../../lib/metaPixel';
 import { trackEcommerceEvent } from '../../../lib/analytics';
@@ -42,6 +42,8 @@ export const DesktopConfigPanel: React.FC<DesktopConfigPanelProps> = ({ product 
     trackEcommerceEvent('add_to_cart', unitPrice * quantity, {
       id: product.id,
       name: product.name,
+      category: product.category,
+      price: unitPrice,
       quantity,
     });
     setJustAdded(true);
@@ -50,6 +52,7 @@ export const DesktopConfigPanel: React.FC<DesktopConfigPanelProps> = ({ product 
 
   const handleWhatsAppCheckout = () => {
     if (cart.length === 0) return;
+    trackCheckoutStart(cart, totalAmount, totalCount);
     if (!deliveryAddress.trim()) {
       setIsAddressModalOpen(true);
       return;

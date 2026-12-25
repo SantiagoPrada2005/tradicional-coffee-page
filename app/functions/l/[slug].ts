@@ -1,9 +1,23 @@
 import { createDb } from '../../src/db';
 import { campaignLinks, analyticsEvents } from '../../src/db/schema';
 import { eq, sql } from 'drizzle-orm';
+import {
+  detectDeviceType,
+  formatSqliteUtc,
+  isBotUserAgent,
+  sanitizeString,
+} from '../../src/lib/analyticsShared';
 
 interface Env {
   DB?: unknown;
+}
+
+function makeClickId(): string {
+  const raw =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID().slice(0, 12)
+      : Math.random().toString(36).slice(2, 14);
+  return `click_${raw}`;
 }
 
 export const onRequestGet = async (context: {
@@ -15,11 +29,7 @@ export const onRequestGet = async (context: {
   const { request, env, params } = context;
   const slug = params.slug?.toLowerCase();
 
-  if (!slug) {
-    return Response.redirect(new URL('/', request.url).toString(), 302);
-  }
-
-  if (!env.DB) {
+  if (!slug || !env.DB) {
     return Response.redirect(new URL('/', request.url).toString(), 302);
   }
 
@@ -35,36 +45,44 @@ export const onRequestGet = async (context: {
       return Response.redirect(new URL('/', request.url).toString(), 302);
     }
 
-    // Increment click counter
-    try {
-      await db
-        .update(campaignLinks)
-        .set({ clicksCount: sql`clicks_count + 1` })
-        .where(eq(campaignLinks.id, link.id));
+    const userAgent = request.headers.get('user-agent') || '';
+    const isBot = isBotUserAgent(userAgent);
+    const purposeHeader = (
+      request.headers.get('purpose') ||
+      request.headers.get('sec-purpose') ||
+      ''
+    ).toLowerCase();
+    const isPrefetch = purposeHeader.includes('prefetch');
 
-      const userAgent = request.headers.get('user-agent') || '';
-      const isMobile = /mobile|android|iphone|ipad|ipod/i.test(userAgent);
-      const isTablet = /tablet|ipad/i.test(userAgent);
-      const deviceType = isTablet ? 'tablet' : isMobile ? 'mobile' : 'desktop';
+    // Only count real non-bot, non-prefetch redirects in both clicks_count and link_click events
+    if (!isBot && !isPrefetch) {
+      try {
+        await db
+          .update(campaignLinks)
+          .set({ clicksCount: sql`clicks_count + 1` })
+          .where(eq(campaignLinks.id, link.id));
 
-      await db.insert(analyticsEvents).values({
-        sessionId: 'link_' + Math.random().toString(36).substring(2, 9),
-        eventType: 'pageview',
-        path: link.targetPath,
-        referrer: request.headers.get('referer') || '',
-        utmSource: link.utmSource,
-        utmMedium: link.utmMedium,
-        utmCampaign: link.utmCampaign,
-        utmContent: link.utmContent,
-        utmTerm: link.utmTerm,
-        tag: link.tag,
-        deviceType,
-        country: request.headers.get('cf-ipcountry') || null,
-        city: request.headers.get('cf-ipcity') || null,
-        value: 0,
-      });
-    } catch (err) {
-      console.debug('[Link Redirect] Counter error:', err);
+        await db.insert(analyticsEvents).values({
+          sessionId: makeClickId(),
+          eventType: 'link_click',
+          path: link.targetPath,
+          referrer: sanitizeString(request.headers.get('referer'), 512),
+          utmSource: link.utmSource,
+          utmMedium: link.utmMedium,
+          utmCampaign: link.utmCampaign,
+          utmContent: link.utmContent,
+          utmTerm: link.utmTerm,
+          tag: link.tag,
+          deviceType: detectDeviceType(userAgent),
+          country: sanitizeString(request.headers.get('cf-ipcountry'), 8),
+          city: sanitizeString(request.headers.get('cf-ipcity'), 120),
+          value: 0,
+          metadata: JSON.stringify({ slug: link.slug, title: link.title }),
+          createdAt: formatSqliteUtc(new Date()),
+        });
+      } catch (err) {
+        console.debug('[Link Redirect] Counter error:', err);
+      }
     }
 
     // Build target destination URL with UTM params

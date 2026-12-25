@@ -4,6 +4,7 @@ import { Sparkles, Coffee, IceCream, CupSoda } from 'lucide-react';
 import type { Product } from '../../../types/product';
 import { orderProducts, parseProductPrice } from '../../../data/frappes';
 import { trackViewContent } from '../../../lib/metaPixel';
+import { trackEcommerceEvent } from '../../../lib/analytics';
 import { OrderProvider } from '../context/OrderProvider';
 import { OrderHeader } from './OrderHeader';
 import { FrappeCarousel } from './FrappeCarousel';
@@ -98,14 +99,33 @@ const OrderPageContent: React.FC = () => {
   const currentProduct = filteredProducts[safeIndex] || orderProducts[0];
 
   useEffect(() => {
-    if (currentProduct) {
-      trackViewContent({
-        id: currentProduct.id,
-        name: currentProduct.name,
-        price: parseProductPrice(currentProduct.price),
-        category: currentProduct.category,
-      });
-    }
+    if (!currentProduct) return;
+    const price = parseProductPrice(currentProduct.price);
+    trackViewContent({
+      id: currentProduct.id,
+      name: currentProduct.name,
+      price,
+      category: currentProduct.category,
+    });
+
+    const timer = window.setTimeout(() => {
+      trackEcommerceEvent(
+        'view_content',
+        price,
+        {
+          id: currentProduct.id,
+          name: currentProduct.name,
+          category: currentProduct.category,
+          price,
+        },
+        {
+          dedupeKey: String(currentProduct.id),
+          dedupeWindowMs: 30 * 60 * 1000,
+        }
+      );
+    }, 600);
+
+    return () => window.clearTimeout(timer);
   }, [currentProduct?.id]);
 
   return (

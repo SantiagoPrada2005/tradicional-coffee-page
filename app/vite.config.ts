@@ -9,6 +9,19 @@ function devApiMockPlugin(): Plugin {
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
+        if (
+          req.url &&
+          (req.url.startsWith('/api/admin/') || req.url.startsWith('/api/metrics/'))
+        ) {
+          res.statusCode = 503;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(
+            JSON.stringify({
+              error: 'Cloudflare D1 no está conectado en Vite dev. Usa `wrangler pages dev` para leer/guardar datos reales.',
+            })
+          );
+          return;
+        }
         if (req.url && req.url.startsWith('/api/')) {
           res.statusCode = 200;
           res.setHeader('Content-Type', 'application/json');

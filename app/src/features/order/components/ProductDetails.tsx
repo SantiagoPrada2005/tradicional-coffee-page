@@ -35,6 +35,8 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
     trackEcommerceEvent('add_to_cart', unitPrice * quantity, {
       id: product.id,
       name: product.name,
+      category: product.category,
+      price: unitPrice,
       quantity,
     });
     setJustAdded(true);

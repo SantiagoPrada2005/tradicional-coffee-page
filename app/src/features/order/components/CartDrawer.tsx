@@ -2,11 +2,10 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
 import { X, Trash2, ArrowRight, MessageSquarePlus, Edit3, MapPin } from 'lucide-react';
 import { useOrder } from '../context/useOrder';
-import { formatCurrency, generateWhatsAppOrderUrl, trackOrderPlacement, type CartItem } from '../utils/whatsapp';
+import { formatCurrency, generateWhatsAppOrderUrl, trackCheckoutStart, trackOrderPlacement, type CartItem } from '../utils/whatsapp';
 import { parseProductPrice } from '../../../data/frappes';
 import { Stepper } from './Stepper';
 import { trackInitiateCheckout } from '../../../lib/metaPixel';
-import { trackEcommerceEvent } from '../../../lib/analytics';
 
 const MOBILE_VARIANTS = {
   initial: { y: '100%' },
@@ -128,7 +127,7 @@ export const CartDrawer: React.FC = () => {
           quantity: item.quantity,
         }));
         trackInitiateCheckout(itemsPayload, totalAmount, totalCount);
-        trackEcommerceEvent('initiate_checkout', totalAmount, { totalCount });
+        trackCheckoutStart(cart, totalAmount, totalCount);
       }
     } else if (definition === 'exit') {
       setHasEntered(false);

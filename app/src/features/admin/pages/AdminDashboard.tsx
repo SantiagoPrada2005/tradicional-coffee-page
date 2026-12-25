@@ -1,347 +1,277 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { AlertTriangle } from 'lucide-react';
 import { AdminHeader } from '../components/AdminHeader';
-import {
-  MetricsView,
-  type MetricsSummary,
-  type FunnelStage,
-  type CampaignData,
-  type TagData,
-  type RecentEventItem,
-} from '../components/MetricsView';
+import { MetricsView } from '../components/MetricsView';
+import type { DateRangeSelection } from '../components/DateRangeFilter';
 import { LinkBuilderView, type CampaignLinkItem } from '../components/LinkBuilderView';
-import { getLocalBufferedEvents } from '../../../lib/analytics';
+import type { MetricsResponse } from '../types/metrics';
 
-const INITIAL_SUMMARY: MetricsSummary = {
-  totalVisitors: 0,
-  uniqueSessions: 0,
-  pageViews: 0,
-  addToCartCount: 0,
-  checkoutCount: 0,
-  ordersCount: 0,
-  totalRevenue: 0,
-  conversionRate: 0,
-};
-
-const INITIAL_FUNNEL: FunnelStage[] = [
-  { stage: 'Visitas (PageView)', count: 0 },
-  { stage: 'Ver Producto', count: 0 },
-  { stage: 'Agregar Carrito', count: 0 },
-  { stage: 'Iniciar Checkout', count: 0 },
-  { stage: 'Pedido WhatsApp (Purchase)', count: 0 },
-];
+async function extractErrorMessage(res: Response, fallback: string): Promise<string> {
+  try {
+    const body = (await res.json()) as { error?: string; details?: string };
+    if (body.error && body.details) return `${body.error}: ${body.details}`;
+    if (body.error) return body.error;
+  } catch {
+    // Non-JSON response
+  }
+  return `${fallback} (HTTP ${res.status})`;
+}
 
 export const AdminDashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'metrics' | 'links'>('metrics');
-  const [isLoading, setIsLoading] = useState(true);
   const [userEmail, setUserEmail] = useState('admin@tradicional-coffee.shop');
   const [isZeroTrust, setIsZeroTrust] = useState(false);
 
-  const [summary, setSummary] = useState<MetricsSummary>(INITIAL_SUMMARY);
-  const [funnel, setFunnel] = useState<FunnelStage[]>(INITIAL_FUNNEL);
-  const [campaigns, setCampaigns] = useState<CampaignData[]>([]);
-  const [tags, setTags] = useState<TagData[]>([]);
-  const [devices, setDevices] = useState<Array<{ device: string; count: number }>>([]);
-  const [recentEvents, setRecentEvents] = useState<RecentEventItem[]>([]);
+  const [selection, setSelection] = useState<DateRangeSelection>({
+    range: '30d',
+    from: '',
+    to: '',
+  });
+  const [metricsData, setMetricsData] = useState<MetricsResponse | null>(null);
+  const [metricsLoading, setMetricsLoading] = useState(true);
+  const [metricsError, setMetricsError] = useState<string | null>(null);
+
   const [links, setLinks] = useState<CampaignLinkItem[]>([]);
-  const [isMock, setIsMock] = useState(false);
+  const [linksLoading, setLinksLoading] = useState(false);
+  const [linksError, setLinksError] = useState<string | null>(null);
 
-  // Fetch admin profile and Zero Trust identity
-  const fetchProfile = useCallback(async () => {
+  const requestSeqRef = useRef(0);
+
+  const fetchMetrics = useCallback(async (target: DateRangeSelection) => {
+    const seq = ++requestSeqRef.current;
+    setMetricsLoading(true);
+    setMetricsError(null);
+
+    const qs = new URLSearchParams();
+    qs.set('range', target.range);
+    if (target.range === 'custom') {
+      qs.set('from', target.from);
+      qs.set('to', target.to);
+    }
+
     try {
-      const res = await fetch('/api/admin/me');
-      if (res.ok) {
-        const data = await res.json();
-        if (data.email) setUserEmail(data.email);
-        if (data.zeroTrustActive) setIsZeroTrust(data.zeroTrustActive);
+      const res = await fetch(`/api/admin/metrics?${qs.toString()}`, {
+        cache: 'no-store',
+      });
+      if (seq !== requestSeqRef.current) return;
+
+      if (!res.ok) {
+        const msg = await extractErrorMessage(res, 'Error al consultar Cloudflare D1');
+        setMetricsError(msg);
+        setMetricsLoading(false);
+        return;
       }
-    } catch {
-      // Fallback
+
+      const data = (await res.json()) as MetricsResponse;
+      setMetricsData(data);
+      setMetricsError(null);
+    } catch (e: unknown) {
+      if (seq !== requestSeqRef.current) return;
+      const detail = e instanceof Error ? e.message : 'Error de red';
+      setMetricsError(`No hay conexión con el servidor de métricas (${detail}).`);
+    } finally {
+      if (seq === requestSeqRef.current) {
+        setMetricsLoading(false);
+      }
     }
   }, []);
 
-  // Fetch metrics and merge with local buffer if in development
-  const fetchMetrics = useCallback(async (showLoading = false) => {
-    if (showLoading) setIsLoading(true);
-    try {
-      const res = await fetch('/api/admin/metrics');
-      if (res.ok) {
-        const data = await res.json();
-        if (!data.isMock && data.summary && data.summary.totalVisitors > 0) {
-          setSummary(data.summary);
-          setFunnel(data.funnel || INITIAL_FUNNEL);
-          setCampaigns(data.campaigns || []);
-          setTags(data.tags || []);
-          setDevices(data.devices || []);
-          setRecentEvents(data.recentEvents || []);
-          setIsMock(false);
-          setIsLoading(false);
-          return;
-        }
-      }
-    } catch (e) {
-      console.debug('[Admin] Remote metrics not available, using local buffer:', e);
-    }
-
-    // Local buffer fallback calculation for local dev / preview
-    setIsMock(true);
-    const localEvents = getLocalBufferedEvents();
-
-    const sessions = new Set<string>();
-    let pvs = 0;
-    let vcs = 0;
-    let atcs = 0;
-    let chks = 0;
-    let ords = 0;
-    let rev = 0;
-
-    const campMap = new Map<string, { visits: number; orders: number; revenue: number }>();
-    const tagMap = new Map<string, { visits: number; orders: number; revenue: number }>();
-
-    for (const ev of localEvents) {
-      if (ev.session_id) sessions.add(ev.session_id);
-      if (ev.event_type === 'pageview') pvs++;
-      if (ev.event_type === 'view_content') vcs++;
-      if (ev.event_type === 'add_to_cart') atcs++;
-      if (ev.event_type === 'initiate_checkout') chks++;
-      if (ev.event_type === 'purchase') {
-        ords++;
-        rev += ev.value || 0;
-      }
-
-      const campKey = ev.attribution?.utm_campaign || '(Orgánico / Directo)';
-      const c = campMap.get(campKey) || { visits: 0, orders: 0, revenue: 0 };
-      if (ev.event_type === 'pageview') c.visits++;
-      if (ev.event_type === 'purchase') {
-        c.orders++;
-        c.revenue += ev.value || 0;
-      }
-      campMap.set(campKey, c);
-
-      const tagKey = ev.attribution?.tag;
-      if (tagKey) {
-        const t = tagMap.get(tagKey) || { visits: 0, orders: 0, revenue: 0 };
-        if (ev.event_type === 'pageview') t.visits++;
-        if (ev.event_type === 'purchase') {
-          t.orders++;
-          t.revenue += ev.value || 0;
-        }
-        tagMap.set(tagKey, t);
-      }
-    }
-
-    const uniqueSessions = Math.max(sessions.size, pvs > 0 ? 1 : 0);
-    const cr = uniqueSessions > 0 ? Number(((ords / uniqueSessions) * 100).toFixed(2)) : 0;
-
-    setSummary({
-      totalVisitors: localEvents.length,
-      uniqueSessions,
-      pageViews: pvs,
-      addToCartCount: atcs,
-      checkoutCount: chks,
-      ordersCount: ords,
-      totalRevenue: rev,
-      conversionRate: cr,
-    });
-
-    setFunnel([
-      { stage: 'Visitas (PageView)', count: pvs },
-      { stage: 'Ver Producto', count: vcs },
-      { stage: 'Agregar Carrito', count: atcs },
-      { stage: 'Iniciar Checkout', count: chks },
-      { stage: 'Pedido WhatsApp (Purchase)', count: ords },
-    ]);
-
-    setCampaigns(
-      Array.from(campMap.entries()).map(([name, d]) => ({
-        campaign: name,
-        visits: d.visits,
-        orders: d.orders,
-        revenue: d.revenue,
-        cr: d.visits > 0 ? Number(((d.orders / d.visits) * 100).toFixed(1)) : 0,
-      }))
-    );
-
-    setTags(
-      Array.from(tagMap.entries()).map(([t, d]) => ({
-        tag: t,
-        visits: d.visits,
-        orders: d.orders,
-        revenue: d.revenue,
-        cr: d.visits > 0 ? Number(((d.orders / d.visits) * 100).toFixed(1)) : 0,
-      }))
-    );
-
-    setDevices([
-      { device: 'mobile', count: Math.round(localEvents.length * 0.7) },
-      { device: 'desktop', count: Math.round(localEvents.length * 0.3) },
-    ]);
-
-    setRecentEvents(
-      localEvents.map(e => ({
-        ...e,
-        eventType: e.event_type,
-        utmCampaign: e.attribution?.utm_campaign,
-        tag: e.attribution?.tag,
-        createdAt: e.timestamp,
-      }))
-    );
-
-    setIsLoading(false);
-  }, []);
-
-  // Fetch campaign links
   const fetchLinks = useCallback(async () => {
+    setLinksLoading(true);
+    setLinksError(null);
     try {
-      const res = await fetch('/api/admin/links');
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data.links)) {
-          setLinks(data.links);
-          return;
-        }
+      const res = await fetch('/api/admin/links', { cache: 'no-store' });
+      if (!res.ok) {
+        const msg = await extractErrorMessage(res, 'Error al cargar enlaces desde D1');
+        setLinksError(msg);
+        setLinksLoading(false);
+        return;
       }
-    } catch {
-      // Fallback
-    }
-
-    // LocalStorage fallback for created links
-    try {
-      const raw = localStorage.getItem('tc_campaign_links');
-      if (raw) setLinks(JSON.parse(raw));
-    } catch {
-      // Ignore
+      const data = (await res.json()) as { links?: CampaignLinkItem[] };
+      setLinks(Array.isArray(data.links) ? data.links : []);
+    } catch (e: unknown) {
+      const detail = e instanceof Error ? e.message : 'Error de red';
+      setLinksError(`No se pudieron cargar los enlaces (${detail}).`);
+    } finally {
+      setLinksLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    let mounted = true;
-    const init = async () => {
-      await fetchProfile();
-      if (mounted) {
-        await fetchMetrics(false);
-        await fetchLinks();
-      }
-    };
-    init();
+    let active = true;
+    fetch('/api/admin/me', { cache: 'no-store' })
+      .then(res => (res.ok ? res.json() : null))
+      .then((data: { email?: string; zeroTrustActive?: boolean } | null) => {
+        if (!active || !data) return;
+        if (data.email) setUserEmail(data.email);
+        if (typeof data.zeroTrustActive === 'boolean') setIsZeroTrust(data.zeroTrustActive);
+      })
+      .catch(() => {
+        // Keep default profile label
+      });
+
+    fetch('/api/admin/links', { cache: 'no-store' })
+      .then(async res => {
+        if (!res.ok) {
+          const msg = await extractErrorMessage(res, 'Error al cargar enlaces desde D1');
+          throw new Error(msg);
+        }
+        return (await res.json()) as { links?: CampaignLinkItem[] };
+      })
+      .then(data => {
+        if (!active) return;
+        setLinks(Array.isArray(data.links) ? data.links : []);
+        setLinksError(null);
+      })
+      .catch((e: unknown) => {
+        if (!active) return;
+        const detail = e instanceof Error ? e.message : 'Error de red';
+        setLinksError(detail);
+      });
+
     return () => {
-      mounted = false;
+      active = false;
     };
-  }, [fetchProfile, fetchMetrics, fetchLinks]);
+  }, []);
+
+  useEffect(() => {
+    const seq = ++requestSeqRef.current;
+    const qs = new URLSearchParams();
+    qs.set('range', selection.range);
+    if (selection.range === 'custom') {
+      qs.set('from', selection.from);
+      qs.set('to', selection.to);
+    }
+
+    fetch(`/api/admin/metrics?${qs.toString()}`, { cache: 'no-store' })
+      .then(async res => {
+        if (!res.ok) {
+          const msg = await extractErrorMessage(res, 'Error al consultar Cloudflare D1');
+          throw new Error(msg);
+        }
+        return (await res.json()) as MetricsResponse;
+      })
+      .then(data => {
+        if (seq !== requestSeqRef.current) return;
+        setMetricsData(data);
+        setMetricsError(null);
+        setMetricsLoading(false);
+      })
+      .catch((e: unknown) => {
+        if (seq !== requestSeqRef.current) return;
+        const detail = e instanceof Error ? e.message : 'Error de red';
+        setMetricsError(detail);
+        setMetricsLoading(false);
+      });
+  }, [selection]);
 
   const handleCreateLink = async (newLink: Partial<CampaignLinkItem>): Promise<boolean> => {
+    setLinksError(null);
     try {
       const res = await fetch('/api/admin/links', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newLink),
       });
-      if (res.ok) {
-        await fetchLinks();
-        return true;
+      if (!res.ok) {
+        const msg = await extractErrorMessage(res, 'No se pudo guardar el enlace en D1');
+        setLinksError(msg);
+        return false;
       }
-    } catch {
-      // Local fallback
+      await fetchLinks();
+      return true;
+    } catch (e: unknown) {
+      const detail = e instanceof Error ? e.message : 'Error de red';
+      setLinksError(`No se pudo guardar el enlace (${detail}).`);
+      return false;
     }
-
-    // Save locally
-    const created: CampaignLinkItem = {
-      id: Date.now(),
-      slug: newLink.slug || 'promo',
-      title: newLink.title || 'Campaña',
-      targetPath: newLink.targetPath || '/order',
-      utmSource: newLink.utmSource || 'direct',
-      utmMedium: newLink.utmMedium || 'cpc',
-      utmCampaign: newLink.utmCampaign || 'campaña',
-      tag: newLink.tag || null,
-      clicksCount: 0,
-      createdAt: new Date().toISOString(),
-    };
-
-    const updated = [created, ...links];
-    setLinks(updated);
-    try {
-      localStorage.setItem('tc_campaign_links', JSON.stringify(updated));
-    } catch {
-      // Ignore
-    }
-    return true;
   };
 
   const handleUpdateLink = async (updatedLink: CampaignLinkItem): Promise<boolean> => {
+    setLinksError(null);
     try {
       const res = await fetch('/api/admin/links', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updatedLink),
       });
-      if (res.ok) {
-        await fetchLinks();
-        return true;
+      if (!res.ok) {
+        const msg = await extractErrorMessage(res, 'No se pudo actualizar el enlace en D1');
+        setLinksError(msg);
+        return false;
       }
-    } catch {
-      // Local fallback
+      await fetchLinks();
+      return true;
+    } catch (e: unknown) {
+      const detail = e instanceof Error ? e.message : 'Error de red';
+      setLinksError(`No se pudo actualizar el enlace (${detail}).`);
+      return false;
     }
-
-    const updated = links.map(l => (l.id === updatedLink.id ? updatedLink : l));
-    setLinks(updated);
-    try {
-      localStorage.setItem('tc_campaign_links', JSON.stringify(updated));
-    } catch {
-      // Ignore
-    }
-    return true;
   };
 
   const handleDeleteLink = async (id: number): Promise<void> => {
+    setLinksError(null);
     try {
-      await fetch(`/api/admin/links?id=${id}`, { method: 'DELETE' });
-    } catch {
-      // Ignore
-    }
-    const updated = links.filter(l => l.id !== id);
-    setLinks(updated);
-    try {
-      localStorage.setItem('tc_campaign_links', JSON.stringify(updated));
-    } catch {
-      // Ignore
+      const res = await fetch(`/api/admin/links?id=${id}`, { method: 'DELETE' });
+      if (!res.ok) {
+        const msg = await extractErrorMessage(res, 'No se pudo eliminar el enlace en D1');
+        setLinksError(msg);
+        return;
+      }
+      await fetchLinks();
+    } catch (e: unknown) {
+      const detail = e instanceof Error ? e.message : 'Error de red';
+      setLinksError(`No se pudo eliminar el enlace (${detail}).`);
     }
   };
 
   return (
     <div className="min-h-screen bg-[#170E08] text-[#F4EDDF] flex flex-col font-['Plus_Jakarta_Sans'] selection:bg-[#C49C64] selection:text-[#2B1B12]">
-      {/* Header */}
       <AdminHeader
         userEmail={userEmail}
         isZeroTrust={isZeroTrust}
         activeTab={activeTab}
         onTabChange={setActiveTab}
         onRefresh={() => {
-          fetchMetrics();
+          fetchMetrics(selection);
           fetchLinks();
         }}
-        isLoading={isLoading}
+        isLoading={metricsLoading || linksLoading}
       />
 
-      {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 py-4 sm:p-6 lg:p-8">
         {activeTab === 'metrics' ? (
           <MetricsView
-            summary={summary}
-            funnel={funnel}
-            campaigns={campaigns}
-            tags={tags}
-            devices={devices}
-            recentEvents={recentEvents}
-            isMock={isMock}
+            data={metricsData}
+            selection={selection}
+            onSelectionChange={next => {
+              setMetricsLoading(true);
+              setMetricsError(null);
+              setSelection(next);
+            }}
+            isLoading={metricsLoading}
+            error={metricsError}
+            onRetry={() => fetchMetrics(selection)}
           />
         ) : (
-          <LinkBuilderView
-            links={links}
-            onCreateLink={handleCreateLink}
-            onUpdateLink={handleUpdateLink}
-            onDeleteLink={handleDeleteLink}
-            isLoading={isLoading}
-          />
+          <div className="space-y-4">
+            {linksError && (
+              <div
+                role="alert"
+                className="p-4 rounded-2xl bg-[#EF4444]/10 border border-[#EF4444]/35 flex items-start gap-2.5 text-xs text-[#FCA5A5]"
+              >
+                <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                <span>{linksError}</span>
+              </div>
+            )}
+            <LinkBuilderView
+              links={links}
+              onCreateLink={handleCreateLink}
+              onUpdateLink={handleUpdateLink}
+              onDeleteLink={handleDeleteLink}
+              isLoading={linksLoading}
+            />
+          </div>
         )}
       </main>
     </div>

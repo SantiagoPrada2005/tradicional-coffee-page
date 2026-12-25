@@ -37,8 +37,12 @@ function App() {
   useEffect(() => {
     captureAttribution();
     trackPageView();
-    trackAnalyticsPageView(location.pathname);
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (location.pathname.startsWith('/admin')) return;
+    trackAnalyticsPageView(location.pathname);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (location.pathname === '/order') {

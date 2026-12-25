@@ -8,11 +8,57 @@ export interface CartItem {
   quantity: number;
 }
 
+const CHECKOUT_DEDUPE_WINDOW_MS = 5 * 60 * 1000; // 5 minutes per identical cart state
+const PURCHASE_DEDUPE_WINDOW_MS = 15 * 1000; // 15 seconds against accidental double tap
+
+export function buildCartFingerprint(items: CartItem[], totalAmount: number): string {
+  const sorted = [...items]
+    .map(i => `${i.product.id}:${i.quantity}`)
+    .sort()
+    .join(',');
+  return `${sorted}|${Math.round(totalAmount)}`;
+}
+
+/**
+ * Records checkout start strictly in D1 (deduplicated per cart state for 5 minutes).
+ * Does not fire Meta Pixel events so existing ad-platform checkout signals remain unchanged.
+ */
+export function trackCheckoutStart(
+  items: CartItem[],
+  totalAmount: number,
+  totalCount: number
+): void {
+  if (items.length === 0) return;
+  const fingerprint = buildCartFingerprint(items, totalAmount);
+
+  trackEcommerceEvent(
+    'initiate_checkout',
+    totalAmount,
+    {
+      totalCount,
+      items: items.map(i => ({
+        id: i.product.id,
+        name: i.product.name,
+        category: i.product.category,
+        quantity: i.quantity,
+        price: parseProductPrice(i.product.price),
+      })),
+    },
+    {
+      dedupeKey: fingerprint,
+      dedupeWindowMs: CHECKOUT_DEDUPE_WINDOW_MS,
+    }
+  );
+}
+
 export function trackOrderPlacement(
   items: CartItem[],
   totalAmount: number,
   totalCount: number
 ): void {
+  if (items.length === 0) return;
+  const fingerprint = buildCartFingerprint(items, totalAmount);
+
   const itemsPayload: PixelProductPayload[] = items.map(item => ({
     id: item.product.id,
     name: item.product.name,
@@ -21,24 +67,37 @@ export function trackOrderPlacement(
     quantity: item.quantity,
   }));
   trackOrderConversion(itemsPayload, totalAmount, totalCount);
-  trackEcommerceEvent('purchase', totalAmount, {
-    itemsCount: totalCount,
-    items: items.map(i => ({
-      id: i.product.id,
-      name: i.product.name,
-      quantity: i.quantity,
-      price: parseProductPrice(i.product.price),
-    })),
-  });
-}
 
+  trackEcommerceEvent(
+    'purchase',
+    totalAmount,
+    {
+      itemsCount: totalCount,
+      items: items.map(i => ({
+        id: i.product.id,
+        name: i.product.name,
+        category: i.product.category,
+        quantity: i.quantity,
+        price: parseProductPrice(i.product.price),
+      })),
+    },
+    {
+      dedupeKey: fingerprint,
+      dedupeWindowMs: PURCHASE_DEDUPE_WINDOW_MS,
+      preferBeacon: true,
+    }
+  );
+}
 
 export function formatCurrency(amount: number): string {
   return new Intl.NumberFormat('es-CO', {
     style: 'currency',
     currency: 'COP',
     maximumFractionDigits: 0,
-  }).format(amount).replace('COP', '').trim();
+  })
+    .format(amount)
+    .replace('COP', '')
+    .trim();
 }
 
 export function generateWhatsAppOrderUrl(
@@ -46,7 +105,7 @@ export function generateWhatsAppOrderUrl(
   totalAmount: number,
   preparationNote?: string,
   deliveryAddress?: string,
-  phoneNumber: string = "573218322393"
+  phoneNumber: string = '573218322393'
 ): string {
   const cleanPhone = phoneNumber.replace(/\D/g, '');
 

@@ -1,5 +1,7 @@
 // First-party Analytics & Campaign Attribution Engine
-// Automatically persists UTMs and tags in session and emits structured events.
+// Strictly dispatches events to Cloudflare D1 via /api/metrics/track (no local event storage).
+
+import { isInternalPath } from './analyticsShared';
 
 export interface AttributionData {
   utm_source?: string;
@@ -9,6 +11,11 @@ export interface AttributionData {
   utm_term?: string;
   tag?: string;
   ref?: string;
+}
+
+interface StoredAttribution {
+  data: AttributionData;
+  savedAt: number;
 }
 
 export type AnalyticsEventType =
@@ -31,24 +38,48 @@ export interface AnalyticsEventPayload {
 
 const STORAGE_SESSION_KEY = 'tc_session_id';
 const STORAGE_ATTRIBUTION_KEY = 'tc_attribution';
-const STORAGE_LOCAL_EVENTS_KEY = 'tc_local_events';
+const STORAGE_DEDUPE_PREFIX = 'tc_dedupe_';
+const ATTRIBUTION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+// In-memory fallback dedupe map when sessionStorage is unavailable
+const memoryDedupeMap = new Map<string, number>();
 
 /**
- * Generates a unique UUID or pseudo-UUID for sessions.
+ * Generates a unique UUID or pseudo-UUID for the current browser session.
  */
 function getOrCreateSessionId(): string {
   if (typeof window === 'undefined') return 'server_session';
   try {
     let sid = sessionStorage.getItem(STORAGE_SESSION_KEY);
-    if (!sid) {
-      sid = (typeof crypto !== 'undefined' && crypto.randomUUID)
-        ? crypto.randomUUID()
-        : 's_' + Math.random().toString(36).substring(2, 11) + Date.now().toString(36);
+    if (!sid || sid.startsWith('link_')) {
+      sid =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : 's_' + Math.random().toString(36).substring(2, 11) + Date.now().toString(36);
       sessionStorage.setItem(STORAGE_SESSION_KEY, sid);
     }
     return sid;
   } catch {
-    return 'fallback_session';
+    return 'fallback_' + Date.now().toString(36);
+  }
+}
+
+function readStoredAttribution(storage: Storage): AttributionData | null {
+  const raw = storage.getItem(STORAGE_ATTRIBUTION_KEY);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as StoredAttribution | AttributionData;
+    if (parsed && typeof parsed === 'object' && 'data' in parsed && 'savedAt' in parsed) {
+      const wrapped = parsed as StoredAttribution;
+      if (Date.now() - wrapped.savedAt > ATTRIBUTION_TTL_MS) {
+        storage.removeItem(STORAGE_ATTRIBUTION_KEY);
+        return null;
+      }
+      return wrapped.data;
+    }
+    return parsed as AttributionData;
+  } catch {
+    return null;
   }
 }
 
@@ -78,17 +109,24 @@ export function captureAttribution(): AttributionData {
     if (tag) incoming.tag = tag;
     if (ref) incoming.ref = ref;
 
-    // If new UTMs arrived, update session storage
     if (Object.keys(incoming).length > 0) {
-      sessionStorage.setItem(STORAGE_ATTRIBUTION_KEY, JSON.stringify(incoming));
-      localStorage.setItem(STORAGE_ATTRIBUTION_KEY, JSON.stringify(incoming));
+      const wrapped: StoredAttribution = { data: incoming, savedAt: Date.now() };
+      const serialized = JSON.stringify(wrapped);
+      sessionStorage.setItem(STORAGE_ATTRIBUTION_KEY, serialized);
+      localStorage.setItem(STORAGE_ATTRIBUTION_KEY, serialized);
       return incoming;
     }
 
-    // Otherwise, retrieve existing session attribution
-    const existing = sessionStorage.getItem(STORAGE_ATTRIBUTION_KEY) || localStorage.getItem(STORAGE_ATTRIBUTION_KEY);
-    if (existing) {
-      return JSON.parse(existing) as AttributionData;
+    const fromSession = readStoredAttribution(sessionStorage);
+    if (fromSession) return fromSession;
+
+    const fromLocal = readStoredAttribution(localStorage);
+    if (fromLocal) {
+      sessionStorage.setItem(
+        STORAGE_ATTRIBUTION_KEY,
+        JSON.stringify({ data: fromLocal, savedAt: Date.now() })
+      );
+      return fromLocal;
     }
   } catch (e) {
     console.debug('[Analytics] Failed to parse attribution:', e);
@@ -97,95 +135,118 @@ export function captureAttribution(): AttributionData {
   return {};
 }
 
-/**
- * Returns current attribution parameters.
- */
 export function getAttribution(): AttributionData {
   return captureAttribution();
 }
 
 /**
- * Saves event to a local buffer in localStorage for local dev & offline resilience.
+ * Returns true if an event with `key` has NOT fired inside `windowMs`.
+ * Marks it as fired immediately when returning true.
  */
-function saveToLocalBuffer(payload: AnalyticsEventPayload): void {
-  if (typeof window === 'undefined') return;
+function shouldPassDedupe(key: string, windowMs: number): boolean {
+  const now = Date.now();
+  const storageKey = `${STORAGE_DEDUPE_PREFIX}${key}`;
+
   try {
-    const raw = localStorage.getItem(STORAGE_LOCAL_EVENTS_KEY);
-    const list: AnalyticsEventPayload[] = raw ? JSON.parse(raw) : [];
-    list.unshift(payload);
-    if (list.length > 500) {
-      list.length = 500; // Cap to latest 500 events
+    const raw = sessionStorage.getItem(storageKey);
+    if (raw) {
+      const lastTs = Number(raw);
+      if (Number.isFinite(lastTs) && now - lastTs < windowMs) {
+        return false;
+      }
     }
-    localStorage.setItem(STORAGE_LOCAL_EVENTS_KEY, JSON.stringify(list));
-  } catch (e) {
-    console.debug('[Analytics] Local storage buffer error:', e);
+    sessionStorage.setItem(storageKey, String(now));
+    return true;
+  } catch {
+    const lastTs = memoryDedupeMap.get(key);
+    if (lastTs !== undefined && now - lastTs < windowMs) {
+      return false;
+    }
+    memoryDedupeMap.set(key, now);
+    return true;
   }
 }
 
+export interface TrackEventOptions {
+  value?: number;
+  metadata?: Record<string, unknown>;
+  path?: string;
+  dedupeKey?: string;
+  dedupeWindowMs?: number;
+  preferBeacon?: boolean;
+}
+
 /**
- * Dispatches an event to the Cloudflare Functions ingestion endpoint.
+ * Dispatches an event strictly to the Cloudflare Functions D1 ingestion endpoint.
  */
 export function trackEvent(
   eventType: AnalyticsEventType,
-  options: {
-    value?: number;
-    metadata?: Record<string, unknown>;
-    path?: string;
-  } = {}
+  options: TrackEventOptions = {}
 ): void {
   if (typeof window === 'undefined') return;
 
+  const currentPath = options.path || window.location.pathname;
+  if (isInternalPath(currentPath)) {
+    return;
+  }
+
+  if (options.dedupeKey && options.dedupeWindowMs && options.dedupeWindowMs > 0) {
+    if (!shouldPassDedupe(`${eventType}:${options.dedupeKey}`, options.dedupeWindowMs)) {
+      return;
+    }
+  }
+
   const attribution = getAttribution();
   const sessionId = getOrCreateSessionId();
-  const currentPath = options.path || window.location.pathname;
 
   const payload: AnalyticsEventPayload = {
     session_id: sessionId,
     event_type: eventType,
     path: currentPath,
     referrer: document.referrer || '',
-    value: options.value || 0,
+    value: typeof options.value === 'number' && Number.isFinite(options.value) ? options.value : 0,
     metadata: options.metadata,
     attribution,
     timestamp: new Date().toISOString(),
   };
 
-  // 1. Buffer locally
-  saveToLocalBuffer(payload);
-
-  // 2. Transmit to serverless ingestion endpoint (non-blocking)
-  // In development mode, events are stored in the local buffer and there is no local backend server for /api/metrics/track
-  if (import.meta.env.DEV) {
-    return;
-  }
-
   try {
     const serialized = JSON.stringify(payload);
-    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+    if (
+      options.preferBeacon &&
+      typeof navigator !== 'undefined' &&
+      typeof navigator.sendBeacon === 'function'
+    ) {
       const blob = new Blob([serialized], { type: 'application/json' });
-      navigator.sendBeacon('/api/metrics/track', blob);
-    } else {
-      fetch('/api/metrics/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: serialized,
-        keepalive: true,
-      }).catch(err => {
-        if (import.meta.env.DEV) {
-          console.debug('[Analytics] Server dispatch error (tolerated):', err);
-        }
-      });
+      const queued = navigator.sendBeacon('/api/metrics/track', blob);
+      if (queued) return;
     }
+
+    fetch('/api/metrics/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: serialized,
+      keepalive: true,
+    }).catch(err => {
+      if (import.meta.env.DEV) {
+        console.debug('[Analytics] Track dispatch failed (D1 required):', err);
+      }
+    });
   } catch (e) {
     console.debug('[Analytics] Dispatch error:', e);
   }
 }
 
 /**
- * Helper to track page navigation.
+ * Helper to track page navigation (skips /admin and deduplicates quick duplicate triggers).
  */
 export function trackAnalyticsPageView(path?: string): void {
-  trackEvent('pageview', { path });
+  const target = path || (typeof window !== 'undefined' ? window.location.pathname : '/');
+  trackEvent('pageview', {
+    path: target,
+    dedupeKey: target,
+    dedupeWindowMs: 2000,
+  });
 }
 
 /**
@@ -194,20 +255,14 @@ export function trackAnalyticsPageView(path?: string): void {
 export function trackEcommerceEvent(
   eventType: 'view_content' | 'add_to_cart' | 'initiate_checkout' | 'purchase',
   value: number = 0,
-  metadata?: Record<string, unknown>
+  metadata?: Record<string, unknown>,
+  options?: { dedupeKey?: string; dedupeWindowMs?: number; preferBeacon?: boolean }
 ): void {
-  trackEvent(eventType, { value, metadata });
-}
-
-/**
- * Helper for reading locally buffered events (used in dev/admin preview).
- */
-export function getLocalBufferedEvents(): AnalyticsEventPayload[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = localStorage.getItem(STORAGE_LOCAL_EVENTS_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
+  trackEvent(eventType, {
+    value,
+    metadata,
+    dedupeKey: options?.dedupeKey,
+    dedupeWindowMs: options?.dedupeWindowMs,
+    preferBeacon: options?.preferBeacon,
+  });
 }

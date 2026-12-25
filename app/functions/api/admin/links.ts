@@ -13,10 +13,13 @@ export const onRequestGet = async (context: {
   const { env } = context;
 
   if (!env.DB) {
-    return new Response(JSON.stringify({ links: [] }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return new Response(
+      JSON.stringify({ error: 'Cloudflare D1 is not bound to this environment.' }),
+      {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' },
+      }
+    );
   }
 
   try {

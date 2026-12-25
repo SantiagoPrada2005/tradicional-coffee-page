@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, MapPin, Store, Utensils, Bike, Building2, Compass } from 'lucide-react';
 import { useOrder } from '../context/useOrder';
-import { generateWhatsAppOrderUrl, trackOrderPlacement } from '../utils/whatsapp';
+import { generateWhatsAppOrderUrl, trackCheckoutStart, trackOrderPlacement } from '../utils/whatsapp';
 
 type DeliveryMode = 'pickup' | 'delivery';
 
@@ -389,6 +389,7 @@ export const DeliveryAddressModal: React.FC = () => {
   const handleSave = (address: string) => {
     setDeliveryAddress(address);
     if (cart.length > 0 && address.trim()) {
+      trackCheckoutStart(cart, totalAmount, totalCount);
       trackOrderPlacement(cart, totalAmount, totalCount);
       const url = generateWhatsAppOrderUrl(cart, totalAmount, preparationNote, address);
       window.open(url, '_blank', 'noopener,noreferrer');

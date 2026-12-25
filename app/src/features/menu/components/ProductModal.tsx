@@ -5,6 +5,7 @@ import { X } from 'lucide-react';
 import type { Product } from '../../../types';
 import { siteConfig } from '../../../data/site-config';
 import { trackViewContent } from '../../../lib/metaPixel';
+import { trackEcommerceEvent } from '../../../lib/analytics';
 import { parseProductPrice } from '../../../data/frappes';
 
 interface ProductModalProps {
@@ -23,12 +24,27 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose })
 
     useEffect(() => {
         if (isOpen && product) {
+            const price = parseProductPrice(product.price);
             trackViewContent({
                 id: product.id,
                 name: product.name,
-                price: parseProductPrice(product.price),
+                price,
                 category: product.category,
             });
+            trackEcommerceEvent(
+                'view_content',
+                price,
+                {
+                    id: product.id,
+                    name: product.name,
+                    category: product.category,
+                    price,
+                },
+                {
+                    dedupeKey: String(product.id),
+                    dedupeWindowMs: 30 * 60 * 1000,
+                }
+            );
         }
     }, [isOpen, product]);
 
