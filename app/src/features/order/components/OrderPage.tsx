@@ -126,7 +126,7 @@ const OrderPageContent: React.FC = () => {
     }, 600);
 
     return () => window.clearTimeout(timer);
-  }, [currentProduct?.id]);
+  }, [currentProduct]);
 
   return (
     <div className="relative h-screen h-[100dvh] max-h-[100dvh] w-full bg-[#1C110C] text-[#F4EDDF] flex flex-col justify-between overflow-hidden selection:bg-[#E2C38F] selection:text-[#1C110C]">

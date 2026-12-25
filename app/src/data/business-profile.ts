@@ -31,7 +31,7 @@ export const businessProfile = {
   address: {
     // TODO(GBP): confirmar que coincide carácter por carácter con la ficha.
     street: 'Cra. 7 #7-40',
-    reference: 'Parque Central Elías Guerrero, frente a Lara',
+    reference: 'Parque Central Elías Guerrero, frente al Ara',
     locality: 'Roldanillo',
     region: 'Valle del Cauca',
     postalCode: '761520',

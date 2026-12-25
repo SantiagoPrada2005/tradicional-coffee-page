@@ -6,7 +6,9 @@
 import { SITE_URL, businessProfile, localFaqs } from '../data/business-profile.ts';
 import { exploreProducts } from '../data/products.ts';
 import { orderProducts } from '../data/frappes.ts';
-import { routeMeta } from './route-meta.ts';
+import { routeMeta, guidesIndexMeta, guideRouteMetas } from './route-meta.ts';
+import { guidesMeta } from '../data/guides-meta.ts';
+import type { GuideContent } from '../data/guides-content.ts';
 import type { Product, ProductCategory } from '../types/product.ts';
 
 type JsonLd = Record<string, unknown>;
@@ -128,13 +130,79 @@ export const faqSchema = (): JsonLd => ({
   })),
 });
 
-const breadcrumbSchema = (name: string, path: string): JsonLd => ({
+const breadcrumbSchema = (items: Array<{ name: string; path: string }>): JsonLd => ({
   '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
-    { '@type': 'ListItem', position: 2, name, item: `${SITE_URL}${path}` },
-  ],
+  itemListElement: items.map((entry, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: entry.name,
+    item: `${SITE_URL}${entry.path}`,
+  })),
 });
+
+export const guidesIndexSchema = (): JsonLd => ({
+  '@type': 'CollectionPage',
+  '@id': `${SITE_URL}/guias#collection`,
+  url: `${SITE_URL}/guias`,
+  name: guidesIndexMeta.title,
+  description: guidesIndexMeta.description,
+  inLanguage: 'es-CO',
+  isPartOf: { '@id': WEBSITE_ID },
+  about: { '@id': BUSINESS_ID },
+  mainEntity: {
+    '@type': 'ItemList',
+    name: 'Guías locales de Roldanillo Pueblo Mágico',
+    numberOfItems: guidesMeta.length,
+    itemListElement: guidesMeta.map((guide, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: guide.title,
+      url: `${SITE_URL}/guias/${guide.slug}`,
+    })),
+  },
+});
+
+export const guideArticleSchema = (path: string, guideContent?: GuideContent): JsonLd[] => {
+  const meta = guideRouteMetas.find((entry) => entry.path === path);
+  const guide = guidesMeta.find((entry) => `/guias/${entry.slug}` === path);
+  if (!meta || !guide) return [];
+
+  const og = meta.ogImage ?? businessProfile.ogImage;
+  const schemas: JsonLd[] = [
+    breadcrumbSchema([
+      { name: 'Inicio', path: '/' },
+      { name: 'Guías de Roldanillo', path: '/guias' },
+      { name: guide.title, path: meta.path },
+    ]),
+    {
+      '@type': 'Article',
+      '@id': `${meta.canonical}#article`,
+      headline: guide.title,
+      description: guide.seoDescription,
+      image: [og.url],
+      datePublished: guide.publishedAt,
+      dateModified: guide.updatedAt,
+      inLanguage: 'es-CO',
+      mainEntityOfPage: meta.canonical,
+      isPartOf: { '@id': WEBSITE_ID },
+      author: { '@id': BUSINESS_ID },
+      publisher: { '@id': BUSINESS_ID },
+    },
+  ];
+
+  if (guideContent && guideContent.faqs.length > 0) {
+    schemas.push({
+      '@type': 'FAQPage',
+      mainEntity: guideContent.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    });
+  }
+
+  return schemas;
+};
 
 export const menuSchema = (): JsonLd => {
   const sections = (Object.keys(CATEGORY_LABELS) as Array<keyof typeof CATEGORY_LABELS>)
@@ -182,10 +250,38 @@ export const orderWebPageSchema = (): JsonLd => ({
 });
 
 /** Grafo JSON-LD por ruta. */
-export const structuredDataFor = (path: string): JsonLd => {
+export const structuredDataFor = (path: string, guideContent?: GuideContent): JsonLd => {
   const graph: JsonLd[] = [cafeSchema(), websiteSchema()];
   if (path === '/') graph.push(faqSchema());
-  if (path === '/menu') graph.push(breadcrumbSchema('Menú', '/menu'), menuSchema());
-  if (path === '/order') graph.push(breadcrumbSchema('Pedir a domicilio', '/order'), orderWebPageSchema());
+  if (path === '/menu') {
+    graph.push(
+      breadcrumbSchema([
+        { name: 'Inicio', path: '/' },
+        { name: 'Menú', path: '/menu' },
+      ]),
+      menuSchema(),
+    );
+  }
+  if (path === '/order') {
+    graph.push(
+      breadcrumbSchema([
+        { name: 'Inicio', path: '/' },
+        { name: 'Pedir a domicilio', path: '/order' },
+      ]),
+      orderWebPageSchema(),
+    );
+  }
+  if (path === '/guias') {
+    graph.push(
+      breadcrumbSchema([
+        { name: 'Inicio', path: '/' },
+        { name: 'Guías de Roldanillo', path: '/guias' },
+      ]),
+      guidesIndexSchema(),
+    );
+  }
+  if (path.startsWith('/guias/')) {
+    graph.push(...guideArticleSchema(path, guideContent));
+  }
   return { '@context': 'https://schema.org', '@graph': graph };
 };

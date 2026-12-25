@@ -9,9 +9,11 @@ import { initMetaPixel, trackPageView } from './lib/metaPixel'
 import { captureAttribution, trackAnalyticsPageView } from './lib/analytics'
 import { useRouteSeo } from './seo/useRouteSeo'
 
-// Code-splitting por ruta: el home no descarga la lógica del menú ni del pedido.
+// Code-splitting por ruta: el home no descarga la lógica del menú, pedido ni guías.
 const MenuPage = lazy(() => import('./features/menu/components/MenuPage'));
 const OrderPage = lazy(() => import('./features/order/components/OrderPage'));
+const GuidesIndexPage = lazy(() => import('./features/guides/components/GuidesIndexPage'));
+const GuideDetailPage = lazy(() => import('./features/guides/components/GuideDetailPage'));
 const AdminDashboard = lazy(() => import('./features/admin/pages/AdminDashboard'));
 
 const RouteFallback = () => <div className="min-h-screen bg-[#1C110C]" aria-busy="true" />;
@@ -78,6 +80,8 @@ function App() {
         } />
         <Route path="/menu" element={<Suspense fallback={<RouteFallback />}><MenuPage /></Suspense>} />
         <Route path="/order" element={<Suspense fallback={<RouteFallback />}><OrderPage /></Suspense>} />
+        <Route path="/guias" element={<Suspense fallback={<RouteFallback />}><GuidesIndexPage /></Suspense>} />
+        <Route path="/guias/:slug" element={<Suspense fallback={<RouteFallback />}><GuideDetailPage /></Suspense>} />
         <Route
           path="/admin"
           element={

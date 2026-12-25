@@ -55,6 +55,12 @@ const LocalSeoSection: React.FC = () => {
                         >
                             Pedir a domicilio
                         </Link>
+                        <Link
+                            to="/guias"
+                            className="font-modern text-[10px] font-bold uppercase tracking-[0.25em] rounded-full border border-white/15 text-white/80 px-5 py-3 hover:border-[#D4B88E]/50 hover:text-[#D4B88E] transition-colors"
+                        >
+                            Guías de Roldanillo
+                        </Link>
                     </div>
                 </ScrollReveal>
 

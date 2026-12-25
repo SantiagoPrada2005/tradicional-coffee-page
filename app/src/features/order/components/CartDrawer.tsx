@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
 import { X, Trash2, ArrowRight, MessageSquarePlus, Edit3, MapPin } from 'lucide-react';
 import { useOrder } from '../context/useOrder';
@@ -12,6 +12,19 @@ const MOBILE_VARIANTS = {
   animate: { y: '0%' },
   exit: { y: '100%' },
 };
+
+const MOBILE_MEDIA_QUERY = '(max-width: 767px)';
+
+const subscribeToMobile = (onChange: () => void) => {
+  const mediaQuery = window.matchMedia(MOBILE_MEDIA_QUERY);
+  mediaQuery.addEventListener('change', onChange);
+  return () => mediaQuery.removeEventListener('change', onChange);
+};
+
+const getIsMobileSnapshot = () =>
+  typeof window !== 'undefined' && window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+
+const getIsMobileServerSnapshot = () => false;
 
 const DESKTOP_VARIANTS = {
   initial: { x: '100%' },
@@ -97,22 +110,11 @@ export const CartDrawer: React.FC = () => {
   const dragControls = useDragControls();
   const [hasEntered, setHasEntered] = useState(false);
 
-  const [isMobile, setIsMobile] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return window.innerWidth < 768;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(max-width: 767px)');
-    const handleMediaChange = (e: MediaQueryListEvent) => {
-      setIsMobile(e.matches);
-    };
-    setIsMobile(mediaQuery.matches);
-    mediaQuery.addEventListener('change', handleMediaChange);
-    return () => mediaQuery.removeEventListener('change', handleMediaChange);
-  }, []);
+  const isMobile = useSyncExternalStore(
+    subscribeToMobile,
+    getIsMobileSnapshot,
+    getIsMobileServerSnapshot
+  );
 
   const handleAnimationComplete = useCallback((definition: string) => {
     if (definition === 'animate') {
